@@ -563,16 +563,8 @@ video {
   margin-right: auto;
 }
 
-.mb-16 {
-  margin-bottom: 4rem;
-}
-
 .mb-4 {
   margin-bottom: 1rem;
-}
-
-.mb-8 {
-  margin-bottom: 2rem;
 }
 
 .ml-8 {
@@ -854,6 +846,11 @@ video {
 .text-primary {
   --tw-text-opacity: 1;
   color: rgb(76 35 101 / var(--tw-text-opacity, 1));
+}
+
+.text-secondary {
+  --tw-text-opacity: 1;
+  color: rgb(158 126 181 / var(--tw-text-opacity, 1));
 }
 
 .decoration-primary {
