@@ -18,14 +18,14 @@ export default function Register() {
             <TextInput placeholder="Enter your username" />
           </div>
           <div className="ml-8">
-            <TextLabel text="Password" />
-            <PasswordInput placeholder="Enter your password" />
+            <TextLabel text="E-mail" />
+            <TextInput placeholder="Enter your email" />
           </div>
         </div>
         <div className="mt-20 flex">
           <div>
-            <TextLabel text="E-mail" />
-            <TextInput placeholder="Enter your email" />
+            <TextLabel text="Password" />
+            <PasswordInput placeholder="Enter your password" />
           </div>
           <div className="ml-8">
             <TextLabel text="Verify Password" />
@@ -33,7 +33,7 @@ export default function Register() {
           </div>
         </div>
       </div>
-      <div className="px-32 py-28">
+      <div className="px-32 py-[120px]">
         <div className="flex justify-end">
           <Hyperlink href="#" text="Already have an account?" />
           <div className="ml-8">

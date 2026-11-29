@@ -21,7 +21,7 @@ export default function Login() {
           <PasswordInput placeholder="Enter your password" />
         </div>
       </div>
-      <div className="px-32 py-28">
+      <div className="px-32 py-[120px]">
         <div className="flex justify-end">
           <Hyperlink href="#" text="Don't have an account?" />
           <div className="ml-8">

@@ -599,6 +599,10 @@ video {
   margin-top: 25vh;
 }
 
+.inline-block {
+  display: inline-block;
+}
+
 .flex {
   display: flex;
 }
@@ -637,6 +641,15 @@ video {
 
 .w-full {
   width: 100%;
+}
+
+.w-fit {
+  width: -moz-fit-content;
+  width: fit-content;
+}
+
+.flex-col {
+  flex-direction: column;
 }
 
 .content-center {
@@ -714,9 +727,9 @@ video {
   padding-right: 2.5rem;
 }
 
-.px-16 {
-  padding-left: 4rem;
-  padding-right: 4rem;
+.px-12 {
+  padding-left: 3rem;
+  padding-right: 3rem;
 }
 
 .px-32 {
@@ -789,6 +802,36 @@ video {
   padding-bottom: 0.8rem;
 }
 
+.py-32 {
+  padding-top: 8rem;
+  padding-bottom: 8rem;
+}
+
+.py-\[125px\] {
+  padding-top: 125px;
+  padding-bottom: 125px;
+}
+
+.py-\[124px\] {
+  padding-top: 124px;
+  padding-bottom: 124px;
+}
+
+.py-\[120px\] {
+  padding-top: 120px;
+  padding-bottom: 120px;
+}
+
+.py-\[122px\] {
+  padding-top: 122px;
+  padding-bottom: 122px;
+}
+
+.py-\[121px\] {
+  padding-top: 121px;
+  padding-bottom: 121px;
+}
+
 .text-left {
   text-align: left;
 }
@@ -807,10 +850,6 @@ video {
 
 .text-2xl {
   font-size: 1.563rem;
-}
-
-.text-3xl {
-  font-size: 1.953rem;
 }
 
 .text-5xl {
