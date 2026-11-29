@@ -3,29 +3,43 @@ import TextInput from "../TextInput.tsx";
 import TextLabel from "../TextLabel.tsx";
 import PasswordInput from "../PasswordInput.tsx";
 import PrimaryButtonLarge from "../PrimaryButtonLarge.tsx";
+import Line from "../Line.tsx";
+import Hyperlink from "../Hyperlink.tsx";
 
 export default function Register() {
   return (
     <>
-      <Heading text="Sign Up" />
-      <div className="mx-auto mb-8 mt-16 text-center">
-        <TextLabel text="Username" />
-        <TextInput placeholder="Enter your username" />
+      <div className="px-32 py-16">
+        <Heading text="Sign Up" align="left" />
+        <Line />
+        <div className="mt-24 flex">
+          <div>
+            <TextLabel text="Username" />
+            <TextInput placeholder="Enter your username" />
+          </div>
+          <div className="ml-8">
+            <TextLabel text="Password" />
+            <PasswordInput placeholder="Enter your password" />
+          </div>
+        </div>
+        <div className="mt-20 flex">
+          <div>
+            <TextLabel text="E-mail" />
+            <TextInput placeholder="Enter your email" />
+          </div>
+          <div className="ml-8">
+            <TextLabel text="Verify Password" />
+            <PasswordInput placeholder="Re-enter your password" />
+          </div>
+        </div>
       </div>
-      <div className="mx-auto mb-8 mt-16 text-center">
-        <TextLabel text="E-mail" />
-        <TextInput placeholder="janos@citromail.hu" />
-      </div>
-      <div className="mx-auto mb-16 mt-16 justify-between text-center">
-        <TextLabel text="Password" />
-        <PasswordInput placeholder="Enter your password" />
-      </div>
-      <div className="mx-auto mb-16 mt-16 justify-between text-center">
-        <TextLabel text="Verify Password" />
-        <PasswordInput placeholder="Re-enter your password" />
-      </div>
-      <div className="text-center">
-        <PrimaryButtonLarge label="Log In" />
+      <div className="px-32 py-28">
+        <div className="flex justify-end">
+          <Hyperlink href="#" text="Already have an account?" />
+          <div className="ml-8">
+            <PrimaryButtonLarge label="Sign Up" />
+          </div>
+        </div>
       </div>
     </>
   );
