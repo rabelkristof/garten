@@ -11,7 +11,7 @@ export default function Login() {
     <>
       <div className="px-32 py-16">
         <Heading text="Log In" align="left" />
-        <Line />
+        <Line align="left" />
         <div className="mt-24">
           <TextLabel text="E-mail" />
           <TextInput placeholder="Enter your email" />

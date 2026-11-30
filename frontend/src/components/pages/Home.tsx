@@ -10,9 +10,9 @@ export default function Home() {
     <>
       <NavBar />
       <Banner text="Experience Perfection." />
-      <div className="mx-auto w-fit">
+      <div className="mx-auto mt-16 w-fit">
         <Heading text="Why Garten?" align="center" />
-        <Line />
+        <Line align="center" />
       </div>
       <Paragraph text="Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis, praesentium? Maxime consequatur autem ut repellat! Placeat amet facilis magni fugiat ratione tenetur autem velit perferendis?" />
       <Paragraph text="Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati, dignissimos esse deserunt accusantium inventore hic est vitae natus provident quis corporis quas delectus saepe harum beatae sint odio at vero alias eum, quibusdam cum quidem? Consequatur minima labore quis quo harum unde dolorem et? Autem magni a consequuntur quaerat perspiciatis iusto soluta magnam blanditiis quia voluptatibus. Nobis necessitatibus eaque unde quasi explicabo eos delectus itaque ipsum, tenetur dolorem, corrupti similique esse, cupiditate amet iure porro!" />

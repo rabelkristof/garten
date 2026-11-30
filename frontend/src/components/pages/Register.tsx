@@ -11,7 +11,7 @@ export default function Register() {
     <>
       <div className="px-32 py-16">
         <Heading text="Sign Up" align="left" />
-        <Line />
+        <Line align="left" />
         <div className="mt-24 flex">
           <div>
             <TextLabel text="Username" />
