@@ -577,6 +577,10 @@ video {
   margin-bottom: 1rem;
 }
 
+.ml-48 {
+  margin-left: 12rem;
+}
+
 .ml-8 {
   margin-left: 2rem;
 }
@@ -605,6 +609,10 @@ video {
   margin-top: 0.75rem;
 }
 
+.mt-4 {
+  margin-top: 1rem;
+}
+
 .mt-\[25vh\] {
   margin-top: 25vh;
 }
@@ -623,6 +631,10 @@ video {
 
 .h-96 {
   height: 24rem;
+}
+
+.h-\[196px\] {
+  height: 196px;
 }
 
 .h-screen {
@@ -682,20 +694,8 @@ video {
   justify-content: space-between;
 }
 
-.gap-4 {
-  gap: 1rem;
-}
-
 .gap-2 {
   gap: 0.5rem;
-}
-
-.overflow-auto {
-  overflow: auto;
-}
-
-.overflow-scroll {
-  overflow: scroll;
 }
 
 .overflow-y-scroll {
@@ -829,6 +829,11 @@ video {
   padding-bottom: 1rem;
 }
 
+.py-8 {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
 .py-\[0\.6rem\] {
   padding-top: 0.6rem;
   padding-bottom: 0.6rem;
@@ -842,6 +847,10 @@ video {
 .py-\[120px\] {
   padding-top: 120px;
   padding-bottom: 120px;
+}
+
+.pt-16 {
+  padding-top: 4rem;
 }
 
 .text-left {
@@ -907,6 +916,8 @@ video {
 .decoration-primary {
   text-decoration-color: #4c2365;
 }
+
+/* @import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"); */
 
 .hover\:underline:hover {
   text-decoration-line: underline;
