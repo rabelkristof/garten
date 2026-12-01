@@ -1,6 +1,6 @@
 CREATE FUNCTION protect_owner() RETURNS trigger AS $$
     DECLARE
-        owner_id BIGINT := (SELECT owner_id FROM projects WHERE project_id = OLD.project_id);
+        owner_id BIGINT := (SELECT owner_id FROM "Project" WHERE id = OLD.project_id);
     BEGIN
         IF OLD.user_id = owner_id THEN
             RAISE EXCEPTION 'Can''t delete the membership of someone who is the owner';
