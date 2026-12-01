@@ -1,7 +1,7 @@
-import Home from "./components/pages/Home";
+import NewProject from "./components/pages/NewProject";
 
 function App() {
-  return <Home />;
+  return <NewProject />;
 }
 
 export default App;
