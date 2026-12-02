@@ -3,17 +3,11 @@
   "version": "10",
   "dialect": "postgres",
   "id": "d308e567-95ad-41c2-8252-a4f0e967745e",
-  "prevIds": [
-    "ba9f50ca-9b19-4ff5-b5b1-3efb4030cfbf"
-  ],
+  "prevIds": ["ba9f50ca-9b19-4ff5-b5b1-3efb4030cfbf"],
   "footprints": [
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "Column"
-      ],
+      "statementTarget": ["table", "public", "Column"],
       "writes": [
         "s|tbl|public.Column",
         "n|tbl|public.Column",
@@ -22,17 +16,11 @@
         "n|type|public.Column",
         "n|rel|public.Column_pkey"
       ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "reads": ["n|sch|public"]
     },
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "Comment"
-      ],
+      "statementTarget": ["table", "public", "Comment"],
       "writes": [
         "s|tbl|public.Comment",
         "n|tbl|public.Comment",
@@ -41,17 +29,11 @@
         "n|type|public.Comment",
         "n|rel|public.Comment_pkey"
       ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "reads": ["n|sch|public"]
     },
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "InviteLink"
-      ],
+      "statementTarget": ["table", "public", "InviteLink"],
       "writes": [
         "s|tbl|public.InviteLink",
         "n|tbl|public.InviteLink",
@@ -60,17 +42,11 @@
         "n|type|public.InviteLink",
         "n|rel|public.InviteLink_pkey"
       ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "reads": ["n|sch|public"]
     },
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "Labeling"
-      ],
+      "statementTarget": ["table", "public", "Labeling"],
       "writes": [
         "s|tbl|public.Labeling",
         "n|tbl|public.Labeling",
@@ -79,17 +55,11 @@
         "n|type|public.Labeling",
         "n|rel|public.Labeling_pkey"
       ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "reads": ["n|sch|public"]
     },
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "Label"
-      ],
+      "statementTarget": ["table", "public", "Label"],
       "writes": [
         "s|tbl|public.Label",
         "n|tbl|public.Label",
@@ -98,17 +68,11 @@
         "n|type|public.Label",
         "n|rel|public.Label_pkey"
       ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "reads": ["n|sch|public"]
     },
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "PasswordResetLink"
-      ],
+      "statementTarget": ["table", "public", "PasswordResetLink"],
       "writes": [
         "s|tbl|public.PasswordResetLink",
         "n|tbl|public.PasswordResetLink",
@@ -117,17 +81,11 @@
         "n|type|public.PasswordResetLink",
         "n|rel|public.PasswordResetLink_pkey"
       ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "reads": ["n|sch|public"]
     },
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "ProjectMembership"
-      ],
+      "statementTarget": ["table", "public", "ProjectMembership"],
       "writes": [
         "s|tbl|public.ProjectMembership",
         "n|tbl|public.ProjectMembership",
@@ -136,17 +94,11 @@
         "n|type|public.ProjectMembership",
         "n|rel|public.ProjectMembership_pkey"
       ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "reads": ["n|sch|public"]
     },
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "Project"
-      ],
+      "statementTarget": ["table", "public", "Project"],
       "writes": [
         "s|tbl|public.Project",
         "n|tbl|public.Project",
@@ -155,17 +107,11 @@
         "n|type|public.Project",
         "n|rel|public.Project_pkey"
       ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "reads": ["n|sch|public"]
     },
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "Role"
-      ],
+      "statementTarget": ["table", "public", "Role"],
       "writes": [
         "s|tbl|public.Role",
         "n|tbl|public.Role",
@@ -174,17 +120,11 @@
         "n|type|public.Role",
         "n|rel|public.Role_pkey"
       ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "reads": ["n|sch|public"]
     },
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "TaskAssignment"
-      ],
+      "statementTarget": ["table", "public", "TaskAssignment"],
       "writes": [
         "s|tbl|public.TaskAssignment",
         "n|tbl|public.TaskAssignment",
@@ -193,17 +133,11 @@
         "n|type|public.TaskAssignment",
         "n|rel|public.TaskAssignment_pkey"
       ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "reads": ["n|sch|public"]
     },
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "Task"
-      ],
+      "statementTarget": ["table", "public", "Task"],
       "writes": [
         "s|tbl|public.Task",
         "n|tbl|public.Task",
@@ -212,17 +146,11 @@
         "n|type|public.Task",
         "n|rel|public.Task_pkey"
       ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "reads": ["n|sch|public"]
     },
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "User"
-      ],
+      "statementTarget": ["table", "public", "User"],
       "writes": [
         "s|tbl|public.User",
         "n|tbl|public.User",
@@ -231,18 +159,11 @@
         "n|type|public.User",
         "n|rel|public.User_pkey"
       ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "reads": ["n|sch|public"]
     },
     {
       "statementType": "create_index",
-      "statementTarget": [
-        "index",
-        "public",
-        "Column",
-        "idx_project_column_name"
-      ],
+      "statementTarget": ["index", "public", "Column", "idx_project_column_name"],
       "writes": [
         "s|idx|public.idx_project_column_name",
         "n|idx|public.idx_project_column_name",
@@ -258,12 +179,7 @@
     },
     {
       "statementType": "create_index",
-      "statementTarget": [
-        "index",
-        "public",
-        "Comment",
-        "Comment_task_id_created_at_index"
-      ],
+      "statementTarget": ["index", "public", "Comment", "Comment_task_id_created_at_index"],
       "writes": [
         "s|idx|public.Comment_task_id_created_at_index",
         "n|idx|public.Comment_task_id_created_at_index",
@@ -279,72 +195,40 @@
     },
     {
       "statementType": "create_index",
-      "statementTarget": [
-        "index",
-        "public",
-        "Comment",
-        "Comment_creator_id_index"
-      ],
+      "statementTarget": ["index", "public", "Comment", "Comment_creator_id_index"],
       "writes": [
         "s|idx|public.Comment_creator_id_index",
         "n|idx|public.Comment_creator_id_index",
         "e|idx|public.Comment_creator_id_index",
         "n|rel|public.Comment_creator_id_index"
       ],
-      "reads": [
-        "n|tbl|public.Comment",
-        "n|sch|public",
-        "n|col|public.Comment.creator_id"
-      ]
+      "reads": ["n|tbl|public.Comment", "n|sch|public", "n|col|public.Comment.creator_id"]
     },
     {
       "statementType": "create_index",
-      "statementTarget": [
-        "index",
-        "public",
-        "InviteLink",
-        "InviteLink_project_id_index"
-      ],
+      "statementTarget": ["index", "public", "InviteLink", "InviteLink_project_id_index"],
       "writes": [
         "s|idx|public.InviteLink_project_id_index",
         "n|idx|public.InviteLink_project_id_index",
         "e|idx|public.InviteLink_project_id_index",
         "n|rel|public.InviteLink_project_id_index"
       ],
-      "reads": [
-        "n|tbl|public.InviteLink",
-        "n|sch|public",
-        "n|col|public.InviteLink.project_id"
-      ]
+      "reads": ["n|tbl|public.InviteLink", "n|sch|public", "n|col|public.InviteLink.project_id"]
     },
     {
       "statementType": "create_index",
-      "statementTarget": [
-        "index",
-        "public",
-        "Labeling",
-        "Labeling_label_id_index"
-      ],
+      "statementTarget": ["index", "public", "Labeling", "Labeling_label_id_index"],
       "writes": [
         "s|idx|public.Labeling_label_id_index",
         "n|idx|public.Labeling_label_id_index",
         "e|idx|public.Labeling_label_id_index",
         "n|rel|public.Labeling_label_id_index"
       ],
-      "reads": [
-        "n|tbl|public.Labeling",
-        "n|sch|public",
-        "n|col|public.Labeling.label_id"
-      ]
+      "reads": ["n|tbl|public.Labeling", "n|sch|public", "n|col|public.Labeling.label_id"]
     },
     {
       "statementType": "create_index",
-      "statementTarget": [
-        "index",
-        "public",
-        "Label",
-        "idx_project_label_name"
-      ],
+      "statementTarget": ["index", "public", "Label", "idx_project_label_name"],
       "writes": [
         "s|idx|public.idx_project_label_name",
         "n|idx|public.idx_project_label_name",
@@ -420,12 +304,7 @@
     },
     {
       "statementType": "create_index",
-      "statementTarget": [
-        "index",
-        "public",
-        "Project",
-        "idx_owner_project_name"
-      ],
+      "statementTarget": ["index", "public", "Project", "idx_owner_project_name"],
       "writes": [
         "s|idx|public.idx_owner_project_name",
         "n|idx|public.idx_owner_project_name",
@@ -441,12 +320,7 @@
     },
     {
       "statementType": "create_index",
-      "statementTarget": [
-        "index",
-        "public",
-        "Role",
-        "idx_project_role_name"
-      ],
+      "statementTarget": ["index", "public", "Role", "idx_project_role_name"],
       "writes": [
         "s|idx|public.idx_project_role_name",
         "n|idx|public.idx_project_role_name",
@@ -462,12 +336,7 @@
     },
     {
       "statementType": "create_index",
-      "statementTarget": [
-        "index",
-        "public",
-        "TaskAssignment",
-        "TaskAssignment_user_id_index"
-      ],
+      "statementTarget": ["index", "public", "TaskAssignment", "TaskAssignment_user_id_index"],
       "writes": [
         "s|idx|public.TaskAssignment_user_id_index",
         "n|idx|public.TaskAssignment_user_id_index",
@@ -482,71 +351,40 @@
     },
     {
       "statementType": "create_index",
-      "statementTarget": [
-        "index",
-        "public",
-        "Task",
-        "Task_creator_id_index"
-      ],
+      "statementTarget": ["index", "public", "Task", "Task_creator_id_index"],
       "writes": [
         "s|idx|public.Task_creator_id_index",
         "n|idx|public.Task_creator_id_index",
         "e|idx|public.Task_creator_id_index",
         "n|rel|public.Task_creator_id_index"
       ],
-      "reads": [
-        "n|tbl|public.Task",
-        "n|sch|public",
-        "n|col|public.Task.creator_id"
-      ]
+      "reads": ["n|tbl|public.Task", "n|sch|public", "n|col|public.Task.creator_id"]
     },
     {
       "statementType": "create_index",
-      "statementTarget": [
-        "index",
-        "public",
-        "User",
-        "idx_username"
-      ],
+      "statementTarget": ["index", "public", "User", "idx_username"],
       "writes": [
         "s|idx|public.idx_username",
         "n|idx|public.idx_username",
         "e|idx|public.idx_username",
         "n|rel|public.idx_username"
       ],
-      "reads": [
-        "n|tbl|public.User",
-        "n|sch|public",
-        "n|col|public.User.username"
-      ]
+      "reads": ["n|tbl|public.User", "n|sch|public", "n|col|public.User.username"]
     },
     {
       "statementType": "create_index",
-      "statementTarget": [
-        "index",
-        "public",
-        "User",
-        "idx_email"
-      ],
+      "statementTarget": ["index", "public", "User", "idx_email"],
       "writes": [
         "s|idx|public.idx_email",
         "n|idx|public.idx_email",
         "e|idx|public.idx_email",
         "n|rel|public.idx_email"
       ],
-      "reads": [
-        "n|tbl|public.User",
-        "n|sch|public",
-        "n|col|public.User.email"
-      ]
+      "reads": ["n|tbl|public.User", "n|sch|public", "n|col|public.User.email"]
     },
     {
       "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "Column"
-      ],
+      "statementTarget": ["table", "public", "Column"],
       "writes": [
         "s|fk|public.Column.Column_project_id_Project_id_fkey",
         "n|fk|public.Column.Column_project_id_Project_id_fkey",
@@ -565,11 +403,7 @@
     },
     {
       "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "Comment"
-      ],
+      "statementTarget": ["table", "public", "Comment"],
       "writes": [
         "s|fk|public.Comment.Comment_task_id_Task_id_fkey",
         "n|fk|public.Comment.Comment_task_id_Task_id_fkey",
@@ -588,11 +422,7 @@
     },
     {
       "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "Comment"
-      ],
+      "statementTarget": ["table", "public", "Comment"],
       "writes": [
         "s|fk|public.Comment.Comment_creator_id_User_id_fkey",
         "n|fk|public.Comment.Comment_creator_id_User_id_fkey",
@@ -611,11 +441,7 @@
     },
     {
       "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "InviteLink"
-      ],
+      "statementTarget": ["table", "public", "InviteLink"],
       "writes": [
         "s|fk|public.InviteLink.InviteLink_project_id_Project_id_fkey",
         "n|fk|public.InviteLink.InviteLink_project_id_Project_id_fkey",
@@ -634,11 +460,7 @@
     },
     {
       "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "Labeling"
-      ],
+      "statementTarget": ["table", "public", "Labeling"],
       "writes": [
         "s|fk|public.Labeling.Labeling_task_id_Task_id_fkey",
         "n|fk|public.Labeling.Labeling_task_id_Task_id_fkey",
@@ -657,11 +479,7 @@
     },
     {
       "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "Labeling"
-      ],
+      "statementTarget": ["table", "public", "Labeling"],
       "writes": [
         "s|fk|public.Labeling.Labeling_label_id_Label_id_fkey",
         "n|fk|public.Labeling.Labeling_label_id_Label_id_fkey",
@@ -680,11 +498,7 @@
     },
     {
       "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "Label"
-      ],
+      "statementTarget": ["table", "public", "Label"],
       "writes": [
         "s|fk|public.Label.Label_project_id_Project_id_fkey",
         "n|fk|public.Label.Label_project_id_Project_id_fkey",
@@ -703,11 +517,7 @@
     },
     {
       "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "PasswordResetLink"
-      ],
+      "statementTarget": ["table", "public", "PasswordResetLink"],
       "writes": [
         "s|fk|public.PasswordResetLink.PasswordResetLink_user_id_User_id_fkey",
         "n|fk|public.PasswordResetLink.PasswordResetLink_user_id_User_id_fkey",
@@ -726,11 +536,7 @@
     },
     {
       "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "ProjectMembership"
-      ],
+      "statementTarget": ["table", "public", "ProjectMembership"],
       "writes": [
         "s|fk|public.ProjectMembership.ProjectMembership_project_id_Project_id_fkey",
         "n|fk|public.ProjectMembership.ProjectMembership_project_id_Project_id_fkey",
@@ -749,11 +555,7 @@
     },
     {
       "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "ProjectMembership"
-      ],
+      "statementTarget": ["table", "public", "ProjectMembership"],
       "writes": [
         "s|fk|public.ProjectMembership.ProjectMembership_user_id_User_id_fkey",
         "n|fk|public.ProjectMembership.ProjectMembership_user_id_User_id_fkey",
@@ -772,11 +574,7 @@
     },
     {
       "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "ProjectMembership"
-      ],
+      "statementTarget": ["table", "public", "ProjectMembership"],
       "writes": [
         "s|fk|public.ProjectMembership.ProjectMembership_role_id_Role_id_fkey",
         "n|fk|public.ProjectMembership.ProjectMembership_role_id_Role_id_fkey",
@@ -795,11 +593,7 @@
     },
     {
       "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "Project"
-      ],
+      "statementTarget": ["table", "public", "Project"],
       "writes": [
         "s|fk|public.Project.Project_owner_id_User_id_fkey",
         "n|fk|public.Project.Project_owner_id_User_id_fkey",
@@ -818,11 +612,7 @@
     },
     {
       "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "Role"
-      ],
+      "statementTarget": ["table", "public", "Role"],
       "writes": [
         "s|fk|public.Role.Role_project_id_Project_id_fkey",
         "n|fk|public.Role.Role_project_id_Project_id_fkey",
@@ -841,11 +631,7 @@
     },
     {
       "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "TaskAssignment"
-      ],
+      "statementTarget": ["table", "public", "TaskAssignment"],
       "writes": [
         "s|fk|public.TaskAssignment.TaskAssignment_task_id_Task_id_fkey",
         "n|fk|public.TaskAssignment.TaskAssignment_task_id_Task_id_fkey",
@@ -864,11 +650,7 @@
     },
     {
       "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "TaskAssignment"
-      ],
+      "statementTarget": ["table", "public", "TaskAssignment"],
       "writes": [
         "s|fk|public.TaskAssignment.TaskAssignment_user_id_User_id_fkey",
         "n|fk|public.TaskAssignment.TaskAssignment_user_id_User_id_fkey",
@@ -887,11 +669,7 @@
     },
     {
       "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "Task"
-      ],
+      "statementTarget": ["table", "public", "Task"],
       "writes": [
         "s|fk|public.Task.Task_column_id_Column_id_fkey",
         "n|fk|public.Task.Task_column_id_Column_id_fkey",
@@ -910,11 +688,7 @@
     },
     {
       "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "Task"
-      ],
+      "statementTarget": ["table", "public", "Task"],
       "writes": [
         "s|fk|public.Task.Task_creator_id_User_id_fkey",
         "n|fk|public.Task.Task_creator_id_User_id_fkey",
@@ -2211,14 +1985,10 @@
         "table": "Column",
         "name": "Column_project_id_Project_id_fkey",
         "nameExplicit": false,
-        "columns": [
-          "project_id"
-        ],
+        "columns": ["project_id"],
         "schemaTo": "public",
         "tableTo": "Project",
-        "columnsTo": [
-          "id"
-        ],
+        "columnsTo": ["id"],
         "onUpdate": "NO ACTION",
         "onDelete": "CASCADE",
         "entityType": "fks"
@@ -2231,14 +2001,10 @@
         "table": "Comment",
         "name": "Comment_task_id_Task_id_fkey",
         "nameExplicit": false,
-        "columns": [
-          "task_id"
-        ],
+        "columns": ["task_id"],
         "schemaTo": "public",
         "tableTo": "Task",
-        "columnsTo": [
-          "id"
-        ],
+        "columnsTo": ["id"],
         "onUpdate": "NO ACTION",
         "onDelete": "CASCADE",
         "entityType": "fks"
@@ -2251,14 +2017,10 @@
         "table": "Comment",
         "name": "Comment_creator_id_User_id_fkey",
         "nameExplicit": false,
-        "columns": [
-          "creator_id"
-        ],
+        "columns": ["creator_id"],
         "schemaTo": "public",
         "tableTo": "User",
-        "columnsTo": [
-          "id"
-        ],
+        "columnsTo": ["id"],
         "onUpdate": "NO ACTION",
         "onDelete": "SET NULL",
         "entityType": "fks"
@@ -2271,14 +2033,10 @@
         "table": "InviteLink",
         "name": "InviteLink_project_id_Project_id_fkey",
         "nameExplicit": false,
-        "columns": [
-          "project_id"
-        ],
+        "columns": ["project_id"],
         "schemaTo": "public",
         "tableTo": "Project",
-        "columnsTo": [
-          "id"
-        ],
+        "columnsTo": ["id"],
         "onUpdate": "NO ACTION",
         "onDelete": "CASCADE",
         "entityType": "fks"
@@ -2291,14 +2049,10 @@
         "table": "Labeling",
         "name": "Labeling_task_id_Task_id_fkey",
         "nameExplicit": false,
-        "columns": [
-          "task_id"
-        ],
+        "columns": ["task_id"],
         "schemaTo": "public",
         "tableTo": "Task",
-        "columnsTo": [
-          "id"
-        ],
+        "columnsTo": ["id"],
         "onUpdate": "NO ACTION",
         "onDelete": "CASCADE",
         "entityType": "fks"
@@ -2311,14 +2065,10 @@
         "table": "Labeling",
         "name": "Labeling_label_id_Label_id_fkey",
         "nameExplicit": false,
-        "columns": [
-          "label_id"
-        ],
+        "columns": ["label_id"],
         "schemaTo": "public",
         "tableTo": "Label",
-        "columnsTo": [
-          "id"
-        ],
+        "columnsTo": ["id"],
         "onUpdate": "NO ACTION",
         "onDelete": "CASCADE",
         "entityType": "fks"
@@ -2331,14 +2081,10 @@
         "table": "Label",
         "name": "Label_project_id_Project_id_fkey",
         "nameExplicit": false,
-        "columns": [
-          "project_id"
-        ],
+        "columns": ["project_id"],
         "schemaTo": "public",
         "tableTo": "Project",
-        "columnsTo": [
-          "id"
-        ],
+        "columnsTo": ["id"],
         "onUpdate": "NO ACTION",
         "onDelete": "CASCADE",
         "entityType": "fks"
@@ -2351,14 +2097,10 @@
         "table": "PasswordResetLink",
         "name": "PasswordResetLink_user_id_User_id_fkey",
         "nameExplicit": false,
-        "columns": [
-          "user_id"
-        ],
+        "columns": ["user_id"],
         "schemaTo": "public",
         "tableTo": "User",
-        "columnsTo": [
-          "id"
-        ],
+        "columnsTo": ["id"],
         "onUpdate": "NO ACTION",
         "onDelete": "CASCADE",
         "entityType": "fks"
@@ -2371,14 +2113,10 @@
         "table": "ProjectMembership",
         "name": "ProjectMembership_project_id_Project_id_fkey",
         "nameExplicit": false,
-        "columns": [
-          "project_id"
-        ],
+        "columns": ["project_id"],
         "schemaTo": "public",
         "tableTo": "Project",
-        "columnsTo": [
-          "id"
-        ],
+        "columnsTo": ["id"],
         "onUpdate": "NO ACTION",
         "onDelete": "CASCADE",
         "entityType": "fks"
@@ -2391,14 +2129,10 @@
         "table": "ProjectMembership",
         "name": "ProjectMembership_user_id_User_id_fkey",
         "nameExplicit": false,
-        "columns": [
-          "user_id"
-        ],
+        "columns": ["user_id"],
         "schemaTo": "public",
         "tableTo": "User",
-        "columnsTo": [
-          "id"
-        ],
+        "columnsTo": ["id"],
         "onUpdate": "NO ACTION",
         "onDelete": "CASCADE",
         "entityType": "fks"
@@ -2411,14 +2145,10 @@
         "table": "ProjectMembership",
         "name": "ProjectMembership_role_id_Role_id_fkey",
         "nameExplicit": false,
-        "columns": [
-          "role_id"
-        ],
+        "columns": ["role_id"],
         "schemaTo": "public",
         "tableTo": "Role",
-        "columnsTo": [
-          "id"
-        ],
+        "columnsTo": ["id"],
         "onUpdate": "NO ACTION",
         "onDelete": "SET NULL",
         "entityType": "fks"
@@ -2431,14 +2161,10 @@
         "table": "Project",
         "name": "Project_owner_id_User_id_fkey",
         "nameExplicit": false,
-        "columns": [
-          "owner_id"
-        ],
+        "columns": ["owner_id"],
         "schemaTo": "public",
         "tableTo": "User",
-        "columnsTo": [
-          "id"
-        ],
+        "columnsTo": ["id"],
         "onUpdate": "NO ACTION",
         "onDelete": "CASCADE",
         "entityType": "fks"
@@ -2451,14 +2177,10 @@
         "table": "Role",
         "name": "Role_project_id_Project_id_fkey",
         "nameExplicit": false,
-        "columns": [
-          "project_id"
-        ],
+        "columns": ["project_id"],
         "schemaTo": "public",
         "tableTo": "Project",
-        "columnsTo": [
-          "id"
-        ],
+        "columnsTo": ["id"],
         "onUpdate": "NO ACTION",
         "onDelete": "CASCADE",
         "entityType": "fks"
@@ -2471,14 +2193,10 @@
         "table": "TaskAssignment",
         "name": "TaskAssignment_task_id_Task_id_fkey",
         "nameExplicit": false,
-        "columns": [
-          "task_id"
-        ],
+        "columns": ["task_id"],
         "schemaTo": "public",
         "tableTo": "Task",
-        "columnsTo": [
-          "id"
-        ],
+        "columnsTo": ["id"],
         "onUpdate": "NO ACTION",
         "onDelete": "CASCADE",
         "entityType": "fks"
@@ -2491,14 +2209,10 @@
         "table": "TaskAssignment",
         "name": "TaskAssignment_user_id_User_id_fkey",
         "nameExplicit": false,
-        "columns": [
-          "user_id"
-        ],
+        "columns": ["user_id"],
         "schemaTo": "public",
         "tableTo": "User",
-        "columnsTo": [
-          "id"
-        ],
+        "columnsTo": ["id"],
         "onUpdate": "NO ACTION",
         "onDelete": "CASCADE",
         "entityType": "fks"
@@ -2511,14 +2225,10 @@
         "table": "Task",
         "name": "Task_column_id_Column_id_fkey",
         "nameExplicit": false,
-        "columns": [
-          "column_id"
-        ],
+        "columns": ["column_id"],
         "schemaTo": "public",
         "tableTo": "Column",
-        "columnsTo": [
-          "id"
-        ],
+        "columnsTo": ["id"],
         "onUpdate": "NO ACTION",
         "onDelete": "CASCADE",
         "entityType": "fks"
@@ -2531,14 +2241,10 @@
         "table": "Task",
         "name": "Task_creator_id_User_id_fkey",
         "nameExplicit": false,
-        "columns": [
-          "creator_id"
-        ],
+        "columns": ["creator_id"],
         "schemaTo": "public",
         "tableTo": "User",
-        "columnsTo": [
-          "id"
-        ],
+        "columnsTo": ["id"],
         "onUpdate": "NO ACTION",
         "onDelete": "SET NULL",
         "entityType": "fks"
@@ -2550,10 +2256,7 @@
         "schema": "public",
         "table": "Labeling",
         "name": "Labeling_pkey",
-        "columns": [
-          "task_id",
-          "label_id"
-        ],
+        "columns": ["task_id", "label_id"],
         "nameExplicit": false,
         "entityType": "pks"
       }
@@ -2564,10 +2267,7 @@
         "schema": "public",
         "table": "ProjectMembership",
         "name": "ProjectMembership_pkey",
-        "columns": [
-          "project_id",
-          "user_id"
-        ],
+        "columns": ["project_id", "user_id"],
         "nameExplicit": false,
         "entityType": "pks"
       }
@@ -2578,10 +2278,7 @@
         "schema": "public",
         "table": "TaskAssignment",
         "name": "TaskAssignment_pkey",
-        "columns": [
-          "task_id",
-          "user_id"
-        ],
+        "columns": ["task_id", "user_id"],
         "nameExplicit": false,
         "entityType": "pks"
       }
@@ -2592,9 +2289,7 @@
         "schema": "public",
         "table": "Column",
         "name": "Column_pkey",
-        "columns": [
-          "id"
-        ],
+        "columns": ["id"],
         "nameExplicit": false,
         "entityType": "pks"
       }
@@ -2605,9 +2300,7 @@
         "schema": "public",
         "table": "Comment",
         "name": "Comment_pkey",
-        "columns": [
-          "id"
-        ],
+        "columns": ["id"],
         "nameExplicit": false,
         "entityType": "pks"
       }
@@ -2618,9 +2311,7 @@
         "schema": "public",
         "table": "InviteLink",
         "name": "InviteLink_pkey",
-        "columns": [
-          "code"
-        ],
+        "columns": ["code"],
         "nameExplicit": false,
         "entityType": "pks"
       }
@@ -2631,9 +2322,7 @@
         "schema": "public",
         "table": "Label",
         "name": "Label_pkey",
-        "columns": [
-          "id"
-        ],
+        "columns": ["id"],
         "nameExplicit": false,
         "entityType": "pks"
       }
@@ -2644,9 +2333,7 @@
         "schema": "public",
         "table": "PasswordResetLink",
         "name": "PasswordResetLink_pkey",
-        "columns": [
-          "hash"
-        ],
+        "columns": ["hash"],
         "nameExplicit": false,
         "entityType": "pks"
       }
@@ -2657,9 +2344,7 @@
         "schema": "public",
         "table": "Project",
         "name": "Project_pkey",
-        "columns": [
-          "id"
-        ],
+        "columns": ["id"],
         "nameExplicit": false,
         "entityType": "pks"
       }
@@ -2670,9 +2355,7 @@
         "schema": "public",
         "table": "Role",
         "name": "Role_pkey",
-        "columns": [
-          "id"
-        ],
+        "columns": ["id"],
         "nameExplicit": false,
         "entityType": "pks"
       }
@@ -2683,9 +2366,7 @@
         "schema": "public",
         "table": "Task",
         "name": "Task_pkey",
-        "columns": [
-          "id"
-        ],
+        "columns": ["id"],
         "nameExplicit": false,
         "entityType": "pks"
       }
@@ -2696,9 +2377,7 @@
         "schema": "public",
         "table": "User",
         "name": "User_pkey",
-        "columns": [
-          "id"
-        ],
+        "columns": ["id"],
         "nameExplicit": false,
         "entityType": "pks"
       }

@@ -1,4 +1,5 @@
 {
+  "extends": ["../.oxfmtrc.json"],
   "ignorePatterns": [],
   "trailingComma": "all"
 }

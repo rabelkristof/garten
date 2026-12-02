@@ -2,6 +2,12 @@
   "name": "backend",
   "version": "1.0.0",
   "description": "",
+  "keywords": [],
+  "files": [
+    "./bin/*",
+    "./lib/*"
+  ],
+  "type": "module",
   "main": "./lib/index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
@@ -10,8 +16,6 @@
     "seed": "tsx src/db/seed.ts",
     "lint": "oxlint"
   },
-  "keywords": [],
-  "type": "module",
   "dependencies": {
     "argon2": "^0.45.2",
     "dotenv": "^18.0.10",
@@ -21,10 +25,6 @@
     "pg": "^8.23.1",
     "zod": "^4.6.7"
   },
-  "files": [
-    "./bin/*",
-    "./lib/*"
-  ],
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",

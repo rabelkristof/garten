@@ -1,4 +1,4 @@
-import { PgAsyncTransaction } from "drizzle-orm/pg-core";
+import type { PgAsyncTransaction } from "drizzle-orm/pg-core";
 import db from "./db.js";
 import {
   columnsTable,
@@ -14,14 +14,14 @@ import {
   tasksTable,
   usersTable,
 } from "./schema.js";
-import { NodePgQueryResultHKT } from "drizzle-orm/node-postgres";
-import { eq, inArray, sql } from "drizzle-orm";
+import type { NodePgQueryResultHKT } from "drizzle-orm/node-postgres";
+import { eq, sql } from "drizzle-orm";
 import { hash } from "crypto";
 
 const USERS = 100000;
 const PROJECTS = 5000;
 const TASKS_PER_COLUMN = 20;
-const MAX_USERS_PER_PROJECT = 1000;
+const MAX_USERS_PER_PROJECT = 100;
 const MAX_COMMENTS_PER_TASK = 10;
 const MAX_ASSIGNEES_PER_TASK = 3;
 
@@ -122,30 +122,32 @@ async function createNewTask(
   columnId: number,
   creatorId: number,
 ): Promise<number> {
-  const taskIds = (
-    await tx
-      .select({ id: tasksTable.id })
-      .from(tasksTable)
-      .where(eq(tasksTable.columnId, columnId))
-      .for("no key update")
-  ).map((r) => r.id);
-  // Shift over all the other tasks.
-  tx.update(tasksTable)
-    .set({ position: sql`${tasksTable.position} + 1` })
-    .where(inArray(tasksTable.id, taskIds));
+  return await tx.transaction(async (taskTx) => {
+    await taskTx
+      .select()
+      .from(columnsTable)
+      .where(eq(columnsTable.id, columnId))
+      .for("no key update");
 
-  const [{ id: taskId }] = await tx
-    .insert(tasksTable)
-    .values({
-      title,
-      description,
-      position: 0,
-      columnId,
-      creatorId,
-    })
-    .returning({ id: tasksTable.id });
+    // Shift over all the other tasks.
+    await taskTx
+      .update(tasksTable)
+      .set({ position: sql`${tasksTable.position} + 1` })
+      .where(eq(tasksTable.columnId, columnId));
 
-  return taskId;
+    const [{ id: taskId }] = await taskTx
+      .insert(tasksTable)
+      .values({
+        title,
+        description,
+        position: 0,
+        columnId,
+        creatorId,
+      })
+      .returning({ id: tasksTable.id });
+
+    return taskId;
+  });
 }
 
 async function addMembers(
@@ -162,11 +164,17 @@ async function addMembers(
   const memberIds: number[] = [ownerId];
   for (let i = 0; i < randomInt(MAX_USERS_PER_PROJECT); i++) {
     const allowedUserIds = userIds.filter((id) => !memberIds.includes(id));
+    // Exit loop if there are no more available users
+    if (allowedUserIds.length === 0) break;
     const newMemberId = allowedUserIds[randomInt(allowedUserIds.length)];
     await tx
       .insert(projectMembershipsTable)
       // roleIds.length + 1 so undefined is possible (no role)
-      .values({ userId: newMemberId, projectId, roleId: roleIds[randomInt(roleIds.length + 1)] });
+      .values({
+        userId: newMemberId,
+        projectId,
+        roleId: roleIds[randomInt(roleIds.length + 1)],
+      });
     memberIds.push(newMemberId);
   }
 
@@ -187,8 +195,8 @@ await db.transaction(async (tx) => {
     userIds.push(userId);
 
     // Create a password reset link for the user
-    tx.insert(passwordResetLinkTable).values({
-      hash: hash("sha512", "reqwyrouqwer", "buffer"),
+    await tx.insert(passwordResetLinkTable).values({
+      hash: hash("sha512", `${i}`, "buffer"),
       userId,
     });
   }
@@ -200,6 +208,7 @@ await db.transaction(async (tx) => {
   }
 
   console.log("Filling projects with data...");
+  let projectNumber = 1;
   for (const projectId of projectIds) {
     // Create roles
     const roleIds = await createRoles(tx, projectId);
@@ -212,28 +221,28 @@ await db.transaction(async (tx) => {
     const taskIds: number[] = [];
 
     // Add tasks
-    tx.transaction(async (taskTx) => {
-      for (const columnId of columnIds) {
-        for (let i = 0; i < TASKS_PER_COLUMN; i++) {
-          const taskId = await createNewTask(
-            taskTx,
-            `Task${i}`,
-            `Description of task${i}`,
-            columnId,
-            memberIds[randomInt(memberIds.length)],
-          );
-          taskIds.push(taskId);
-        }
+    for (const columnId of columnIds) {
+      for (let i = 0; i < TASKS_PER_COLUMN; i++) {
+        const taskId = await createNewTask(
+          tx,
+          `Task${i}`,
+          `Description of task${i}`,
+          columnId,
+          memberIds[randomInt(memberIds.length)],
+        );
+        taskIds.push(taskId);
       }
-    });
+    }
 
-    let projectNumber = 1;
     for (const taskId of taskIds) {
       // Add labels to task
-      tx.insert(labelingsTable).values({ taskId, labelId: labelIds[randomInt(labelIds.length)] });
+      await tx.insert(labelingsTable).values({
+        taskId,
+        labelId: labelIds[randomInt(labelIds.length)],
+      });
       // Add comments to task
       for (let i = 0; i < randomInt(MAX_COMMENTS_PER_TASK); i++) {
-        tx.insert(commentsTable).values({
+        await tx.insert(commentsTable).values({
           content: `Comment ${i}`,
           taskId,
           // memberIds.length + 1 so undefined is possible (meaning deleted user)
@@ -245,8 +254,11 @@ await db.transaction(async (tx) => {
       // Assign users to tasks
       for (let i = 0; i < randomInt(MAX_ASSIGNEES_PER_TASK); i++) {
         const allowedAssignees = memberIds.filter((id) => !assigneeIds.includes(id));
+        // Exit loop if there are no more members to assign
+        if (allowedAssignees.length === 0) break;
+
         const assigneeId = allowedAssignees[randomInt(allowedAssignees.length)];
-        tx.insert(taskAssignmentsTable).values({
+        await tx.insert(taskAssignmentsTable).values({
           taskId,
           userId: assigneeId,
         });
@@ -255,7 +267,7 @@ await db.transaction(async (tx) => {
     }
 
     // Create an invite link for the project
-    tx.insert(inviteLinkTable).values({
+    await tx.insert(inviteLinkTable).values({
       code: `1nv1T3${projectId}`,
       isSingleUse: randomInt(2) === 0,
       projectId,

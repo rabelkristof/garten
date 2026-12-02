@@ -28,10 +28,7 @@ export const usersTable = snakeCase.table(
     password: varchar().notNull(),
     profilePicture: varchar().notNull(),
   },
-  (t) => [
-    uniqueIndex("idx_username").on(t.username),
-    uniqueIndex("idx_email").on(t.email),
-  ],
+  (t) => [uniqueIndex("idx_username").on(t.username), uniqueIndex("idx_email").on(t.email)],
 );
 
 export const projectsTable = snakeCase.table(
@@ -122,9 +119,7 @@ export const commentsTable = snakeCase.table(
   {
     id: bigint({ mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
     content: varchar().notNull(),
-    createdAt: timestamp({ withTimezone: true, mode: "date" })
-      .notNull()
-      .defaultNow(),
+    createdAt: timestamp({ withTimezone: true, mode: "date" }).notNull().defaultNow(),
 
     taskId: bigint({ mode: "number" })
       .notNull()
@@ -140,9 +135,7 @@ export const inviteLinkTable = snakeCase.table(
   "InviteLink",
   {
     code: varchar().primaryKey(),
-    createdAt: timestamp({ withTimezone: true, mode: "date" })
-      .defaultNow()
-      .notNull(),
+    createdAt: timestamp({ withTimezone: true, mode: "date" }).defaultNow().notNull(),
     isSingleUse: boolean().notNull(),
 
     projectId: bigint({ mode: "number" })
@@ -163,9 +156,7 @@ export const passwordResetLinkTable = snakeCase.table(
   "PasswordResetLink",
   {
     hash: bytea().primaryKey(),
-    createdAt: timestamp({ withTimezone: true, mode: "date" })
-      .defaultNow()
-      .notNull(),
+    createdAt: timestamp({ withTimezone: true, mode: "date" }).defaultNow().notNull(),
 
     userId: bigint({ mode: "number" })
       .notNull()
@@ -222,8 +213,5 @@ export const labelingsTable = snakeCase.table(
       .notNull()
       .references(() => labelsTable.id, { onDelete: "cascade" }),
   },
-  (t) => [
-    primaryKey({ columns: [t.taskId, t.labelId] }),
-    index().on(t.labelId),
-  ],
+  (t) => [primaryKey({ columns: [t.taskId, t.labelId] }), index().on(t.labelId)],
 );
