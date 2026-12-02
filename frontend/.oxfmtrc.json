@@ -1,4 +1,5 @@
 {
+  "extends": ["../.oxfmtrc.json"],
   "sortTailwindcss": true,
   "ignorePatterns": []
 }
