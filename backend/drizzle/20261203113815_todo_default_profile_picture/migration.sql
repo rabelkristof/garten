@@ -1,0 +1,1 @@
+ALTER TABLE "User" ALTER COLUMN "profile_picture" SET DEFAULT 'TODO: replace this with default profile picture location';

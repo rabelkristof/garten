@@ -1,13 +1,19 @@
 import z from "zod";
 
-const User = z.object({
-  id: z.int64(),
+const NewUser = z.object({
   username: z.string().normalize("NFKC").min(3).max(50),
   email: z.email(),
   password: z.string(),
-  pictureLink: z.string(),
 });
 
-type IUser = z.infer<typeof User>;
+type INewUser = z.infer<typeof NewUser>;
 
-export { User, IUser };
+type User = {
+  id: number;
+  username: string;
+  email: string;
+  password: string;
+  pictureLink: string;
+};
+
+export { NewUser, INewUser, User };

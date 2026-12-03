@@ -1,0 +1,38 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "da542058-1e53-4038-997e-a12eba73cdbc",
+  "prevIds": [
+    "18198d23-11a2-48ba-94aa-00134a43feb1"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "User",
+        "profile_picture"
+      ],
+      "writes": [
+        "s|colprop|public.User.profile_picture.default"
+      ],
+      "reads": [
+        "n|tbl|public.User",
+        "n|sch|public",
+        "n|col|public.User.profile_picture"
+      ],
+      "sqlHash": "52208b2b89b4d52c"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"User\",\"profile_picture\"]",
+      "set": {
+        "default": "'TODO: replace this with default profile picture location'"
+      }
+    }
+  ]
+}
