@@ -1,7 +1,7 @@
-import NewProject from "./components/pages/NewProject";
+import BoardView from "./components/pages/BoardView";
 
 function App() {
-  return <NewProject />;
+  return <BoardView />;
 }
 
 export default App;
