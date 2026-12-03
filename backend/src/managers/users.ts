@@ -9,15 +9,15 @@ export class Users {
       type: argon2.argon2id,
     });
 
-    const [{ id }] = await db
+    const [newUser] = await db
       .insert(usersTable)
       .values({
         username: user.username,
         email: user.email,
         password: passwordHash,
       })
-      .returning({ id: usersTable.id });
+      .returning();
 
-    return id;
+    return newUser;
   }
 }

@@ -13,7 +13,7 @@ type User = {
   username: string;
   email: string;
   password: string;
-  pictureLink: string;
+  profilePicture: string;
 };
 
 export { NewUser, INewUser, User };

@@ -1,12 +1,13 @@
-import "dotenv/config";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { relations } from "./relations.js";
+import { config } from "../app/config.js";
 
 const db = drizzle({
   connection: {
-    user: process.env.POSTGRES_USER,
-    password: process.env.POSTGRES_PASSWORD,
-    database: process.env.POSTGRES_DB,
+    host: config.db.host,
+    user: config.db.user,
+    password: config.db.password,
+    database: config.db.database,
   },
   relations,
 });
