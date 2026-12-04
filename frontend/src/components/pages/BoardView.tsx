@@ -1,15 +1,11 @@
 import NavBar from "../NavBar";
-import Heading from "../Heading";
 import Board from "../Board";
 
 export default function BoardView() {
   return (
-    <div className="h-screen bg-gray">
+    <div className="bg-gray h-screen">
       <NavBar />
-      <div className="px-32 py-16">
-        <Heading text="Project Name" align="left" />
-      </div>
-      <div className="mx-auto px-56">
+      <div className="mx-auto px-56 pt-14">
         <Board />
       </div>
     </div>
