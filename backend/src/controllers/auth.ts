@@ -8,6 +8,11 @@ export async function register(req: Request, res: Response) {
   const newUser = NewUser.parse(req.body);
 
   const createdUser = await users.createUser(newUser);
+  if ("emailTaken" in createdUser) {
+    res.status(403).json(createdUser);
+    return;
+  }
+
   const token = TokenGenerator.createToken({ id: createdUser.id });
 
   res.cookie("token", token, {
