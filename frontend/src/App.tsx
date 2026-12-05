@@ -1,7 +1,7 @@
-import BoardView from "./components/pages/BoardView";
+import Settings from "./components/pages/Settings";
 
 function App() {
-  return <BoardView />;
+  return <Settings />;
 }
 
 export default App;
