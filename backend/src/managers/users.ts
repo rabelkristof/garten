@@ -1,5 +1,5 @@
-import { User } from "../types/user.js";
-import { type INewUser } from "../types/auth.js";
+import { InternalUser } from "../types/user.js";
+import { type INewUser } from "../types/account.js";
 import db from "../db/db.js";
 import { usersTable } from "../db/schema.js";
 import argon2 from "argon2";
@@ -7,7 +7,7 @@ import argon2 from "argon2";
 export class Users {
   async createUser(
     user: INewUser,
-  ): Promise<Omit<User, "password"> | { usernameTaken: boolean; emailTaken: boolean }> {
+  ): Promise<Omit<InternalUser, "password"> | { usernameTaken: boolean; emailTaken: boolean }> {
     const passwordHash = await argon2.hash(user.password, {
       type: argon2.argon2id,
     });
@@ -44,7 +44,7 @@ export class Users {
     };
   }
 
-  async getUserByIdentifier(identifier: string): Promise<User | undefined> {
+  async getUserByIdentifier(identifier: string): Promise<InternalUser | undefined> {
     if (identifier.includes("@")) {
       const user = await db.query.users.findFirst({ where: { email: identifier } });
       return user;

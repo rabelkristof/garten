@@ -1,8 +1,10 @@
 import app from "./app.js";
-import authRouter from "../routes/auth.js";
+import accountRouter from "../routes/account.js";
+import projectRouter from "../routes/project.js";
 import { handleError } from "../middleware/error.js";
 
-app.use(authRouter);
+app.use(accountRouter);
+app.use(projectRouter);
 
 app.use(handleError);
 app.listen(3000, "0.0.0.0");

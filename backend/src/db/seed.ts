@@ -14,9 +14,9 @@ import {
   tasksTable,
   usersTable,
 } from "./schema.js";
-import type { NodePgQueryResultHKT } from "drizzle-orm/node-postgres";
 import { eq, sql } from "drizzle-orm";
 import { hash } from "crypto";
+import { INewUser } from "../types/user.js";
 
 const USERS = 100000;
 const PROJECTS = 5000;
@@ -183,16 +183,9 @@ async function addMembers(
 
 await db.transaction(async (tx) => {
   console.log("Creating users...");
-  const userIds: number[] = [];
+  const users: INewUser[] = [];
   for (let i = 0; i < USERS; i++) {
-    const userId = await createUser(
-      tx,
-      `user${i}`,
-      `email${i}@garten.com`,
-      `password${i}`,
-      `pfp${i}`,
-    );
-    userIds.push(userId);
+    users.push({ username: `user${i}`, email: `email${i}@garten.com`, password: `password${i}` });
 
     // Create a password reset link for the user
     await tx.insert(passwordResetLinkTable).values({
@@ -200,6 +193,8 @@ await db.transaction(async (tx) => {
       userId,
     });
   }
+
+  await tx.bulkInsert(usersTable, users);
 
   console.log("Creating projects...");
   const projectIds: number[] = [];

@@ -1,13 +1,13 @@
 import z from "zod";
 
-const LoginInfo = z.strictObject({
+export const LoginInfo = z.strictObject({
   usernameOrEmail: z.string().min(3).max(50),
   password: z.string(),
 });
 
-type ILoginInfo = z.infer<typeof LoginInfo>;
+export type ILoginInfo = z.infer<typeof LoginInfo>;
 
-const NewUser = z.strictObject({
+export const NewUser = z.strictObject({
   username: z
     .string()
     .normalize("NFKC")
@@ -18,6 +18,4 @@ const NewUser = z.strictObject({
   password: z.string(),
 });
 
-type INewUser = z.infer<typeof NewUser>;
-
-export { NewUser, INewUser, LoginInfo, ILoginInfo };
+export type INewUser = z.infer<typeof NewUser>;

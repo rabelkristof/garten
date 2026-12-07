@@ -1,9 +1,10 @@
 import type { Request, Response } from "express";
-import { NewUser, LoginInfo } from "../types/auth.js";
+import { LoginInfo } from "../types/account.js";
 import { Users } from "../managers/users.js";
 import { config } from "../app/config.js";
 import jwt from "jsonwebtoken";
 import argon2 from "argon2";
+import { NewUser } from "../types/user.js";
 
 const users = new Users();
 export async function register(req: Request, res: Response) {
@@ -64,4 +65,9 @@ export async function login(req: Request, res: Response) {
   });
 
   res.status(200).json(responseUser);
+}
+
+export async function logout(_req: Request, res: Response) {
+  res.clearCookie("token");
+  res.status(204).send();
 }
