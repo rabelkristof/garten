@@ -12,6 +12,7 @@ export default {
       muted: "#aaaaaa",
       gray: "#eeeeee",
       lightgray: "#d9d9d9",
+      mediumgray: "#d1d1d1",
     },
     fontFamily: {
       sans: ["Lato", "sans-serif"],
