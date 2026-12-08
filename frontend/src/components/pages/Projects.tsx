@@ -3,7 +3,7 @@ import ProjectCard from "../ProjectCard.tsx";
 
 export default function Projects() {
   return (
-    <div className="bg-gray h-screen">
+    <div className="h-screen bg-gray">
       <div>
         <NavBar />
       </div>

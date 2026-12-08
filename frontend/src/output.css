@@ -734,9 +734,9 @@ video {
        column-gap: 1.65rem;
 }
 
-.gap-x-\[32rem\] {
-  -moz-column-gap: 32rem;
-       column-gap: 32rem;
+.gap-x-\[30rem\] {
+  -moz-column-gap: 30rem;
+       column-gap: 30rem;
 }
 
 .gap-y-4 {
@@ -745,11 +745,6 @@ video {
 
 .gap-y-6 {
   row-gap: 1.5rem;
-}
-
-.gap-x-\[30rem\] {
-  -moz-column-gap: 30rem;
-       column-gap: 30rem;
 }
 
 .overflow-hidden {
