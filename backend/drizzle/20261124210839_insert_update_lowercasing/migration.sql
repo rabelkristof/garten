@@ -4,7 +4,7 @@ CREATE FUNCTION lowercase_email() RETURNS trigger AS $$
         RETURN NEW;
     END;
 $$ LANGUAGE plpgsql;
-
+--> statement-breakpoint
 CREATE TRIGGER lowercase_email
 BEFORE INSERT OR UPDATE ON "User"
 FOR EACH ROW EXECUTE FUNCTION lowercase_email();

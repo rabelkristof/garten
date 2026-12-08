@@ -8,7 +8,7 @@ CREATE FUNCTION protect_owner() RETURNS trigger AS $$
         END IF;
     END;
 $$ LANGUAGE plpgsql;
-
+--> statement-breakpoint
 CREATE TRIGGER protect_owner_deletion
 BEFORE DELETE ON "ProjectMembership"
 FOR EACH ROW EXECUTE FUNCTION protect_owner();
