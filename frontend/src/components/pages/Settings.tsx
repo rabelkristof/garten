@@ -5,58 +5,81 @@ import PrimaryButtonLarge from "../PrimaryButtonLarge";
 import TextLabel from "../TextLabel";
 import PasswordInput from "../PasswordInput";
 import ProfileButtonLarge from "../ProfileButtonLarge";
+import { useState } from "react";
 
 export default function Settings() {
+  const [page, setPage] = useState("account");
+
   return (
-    <div className="bg-gray h-screen overflow-hidden">
+    <div className="h-screen overflow-hidden bg-gray">
       <NavBar />
       <div className="flex">
-        <div className="bg-lightgray flex h-screen w-96 select-none flex-col gap-y-6 px-16 py-12">
-          <HeadingSmall text="Account" align="left" />
-          <HeadingSmall text="Profile" align="left" />
+        <div className="flex h-screen w-96 select-none flex-col gap-y-6 bg-lightgray px-16 py-12">
+          <div
+            onClick={() => {
+              setPage("account");
+            }}
+
+            className="cursor-pointer"
+          >
+            <HeadingSmall text="Account" align="left" />
+          </div>
+          <div
+            onClick={() => {
+              setPage("profile");
+            }}
+
+            className="cursor-pointer"
+          >
+            <HeadingSmall text="Profile" align="left" />
+          </div>
         </div>
 
         {/* Account Settings */}
 
-        <div className="px-32 py-16">
-          <Heading text="Account Settings" align="left" />
-          <div className="mt-24">
-            <TextLabel text="Current Password" />
-            <PasswordInput placeholder="Enter current password" />
-          </div>
-          <div className="mt-20 flex">
-            <div>
-              <TextLabel text="New Password" />
-              <PasswordInput placeholder="Enter new password" />
+        {page == "account" && (
+          <div className="w-full px-32 py-16">
+            <Heading text="Account Settings" align="left" />
+            <div className="mt-24">
+              <TextLabel text="Current Password" />
+              <PasswordInput placeholder="Enter current password" />
             </div>
-            <div className="ml-8">
-              <TextLabel text="Verify New Password" />
-              <PasswordInput placeholder="Re-enter new password" />
+            <div className="mt-20 flex">
+              <div>
+                <TextLabel text="New Password" />
+                <PasswordInput placeholder="Enter new password" />
+              </div>
+              <div className="ml-8">
+                <TextLabel text="Verify New Password" />
+                <PasswordInput placeholder="Re-enter new password" />
+              </div>
+            </div>
+            <div className="mt-40 text-right">
+              <PrimaryButtonLarge label="Save" />
             </div>
           </div>
-          <div className="mt-40 text-right">
-            <PrimaryButtonLarge label="Save" />
-          </div>
-        </div>
+        )}
 
         {/* Profile Settings */}
 
-        {/* <div className="px-32 py-16">
-          <Heading text="Profile Settings" align="left" />
-          <div className="bg-mediumgray mt-16 flex gap-x-96 rounded-full p-4">
-            <div className="flex gap-x-4">
-              <ProfileButtonLarge />
-              <p className="content-center text-3xl text-primary">Username</p>
+        {page == "profile" && (
+          <div className="w-full px-32 py-16">
+            <Heading text="Profile Settings" align="left" />
+            <div className="mt-16 flex gap-x-[30rem] rounded-full bg-mediumgray p-4">
+              <div className="flex gap-x-4">
+                <ProfileButtonLarge />
+                <p className="content-center text-3xl text-primary">Username</p>
+              </div>
+              <div className="flex content-center gap-x-4">
+                <PrimaryButtonLarge label="Change Username" />
+                <PrimaryButtonLarge label="Change Picture" />
+              </div>
             </div>
-            <div className="flex content-center gap-x-4">
-              <PrimaryButtonLarge label="Change Username" />
-              <PrimaryButtonLarge label="Change Picture" />
+            <div className="mt-[26rem] text-right">
+              <PrimaryButtonLarge label="Save" />
             </div>
           </div>
-          <div className="mt-[26rem] text-right">
-            <PrimaryButtonLarge label="Save" />
-          </div>
-        </div> */}
+        )}
       </div>
     </div>
   );
