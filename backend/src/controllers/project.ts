@@ -1,3 +1,4 @@
+import z from "zod";
 import type { Response } from "express";
 import { Projects } from "../managers/projects.js";
 import { AuthenticatedRequest } from "../types/authenticatedController.js";
@@ -20,4 +21,16 @@ export async function createProject(req: AuthenticatedRequest, res: Response) {
   }
 
   res.status(201).json({ id: projectId });
+}
+
+export async function getProject(req: AuthenticatedRequest, res: Response) {
+  const projectId = z.parse(z.int(), Number(req.params.projectId));
+
+  const project = await projects.getProject(projectId, req.userId);
+  if (project === undefined) {
+    res.status(404).json({ reason: "Project not found" });
+    return;
+  }
+
+  res.status(200).json(project);
 }

@@ -1,6 +1,6 @@
 import db from "../db/db.js";
 import { columnsTable, projectsTable, rolesTable } from "../db/schema.js";
-import { numberFromPermissions } from "../types/permissions.js";
+import { numberFromPermissions, permissionsFromNumber } from "../types/permissions.js";
 import { INewProject, Project } from "../types/project.js";
 
 export class Projects {
@@ -54,5 +54,47 @@ export class Projects {
     });
 
     return id;
+  }
+
+  async getProject(projectId: number, userId: number): Promise<Project | undefined> {
+    const project = await db.query.projects.findFirst({
+      where: {
+        id: projectId,
+        members: {
+          id: userId,
+        },
+      },
+      with: {
+        columns: {
+          columns: { id: true, name: true },
+          with: {
+            tasks: {
+              columns: { id: true, title: true },
+              with: {
+                creator: { columns: { id: true, username: true, profilePicture: true } },
+                assignees: { columns: { id: true, username: true, profilePicture: true } },
+                labels: { columns: { id: true, name: true } },
+              },
+            },
+          },
+        },
+      },
+      columns: {
+        id: true,
+        name: true,
+        defaultPermissions: true,
+      },
+    });
+
+    if (!project) {
+      return undefined;
+    }
+
+    return {
+      id: project.id,
+      name: project.name,
+      columns: project.columns,
+      defaultPermissions: permissionsFromNumber(project.defaultPermissions),
+    };
   }
 }

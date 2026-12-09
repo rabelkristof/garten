@@ -4,7 +4,7 @@ import { ExposableUser } from "./user.js";
 export type Task = {
   id: number;
   title: string;
-  creator: ExposableUser;
+  creator: ExposableUser | null;
   assignees: ExposableUser[];
   labels: Label[];
 };
