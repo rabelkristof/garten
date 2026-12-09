@@ -1,4 +1,3 @@
-import type { PgAsyncTransaction } from "drizzle-orm/pg-core";
 import db from "./db.js";
 import {
   columnsTable,
@@ -14,10 +13,9 @@ import {
   tasksTable,
   usersTable,
 } from "./schema.js";
-import { eq, sql } from "drizzle-orm";
 import { hash } from "crypto";
-import { INewUser } from "../types/user.js";
 
+// If you increase these too much it will oom so i don't recommend doing that
 const USERS = 100000;
 const PROJECTS = 5000;
 const TASKS_PER_COLUMN = 20;
@@ -29,247 +27,306 @@ function randomInt(max: number): number {
   return Math.floor(Math.random() * max);
 }
 
-async function createUser(
-  tx: PgAsyncTransaction<NodePgQueryResultHKT>,
-  username: string,
-  email: string,
-  password: string,
-  profilePicture: string,
-): Promise<number> {
-  const [{ id }] = await tx
-    .insert(usersTable)
-    .values({ username, email, password, profilePicture })
-    .returning({ id: usersTable.id });
-
-  return id;
-}
-
-async function createProject(
-  tx: PgAsyncTransaction<NodePgQueryResultHKT>,
-  name: string,
-  defaultPermissions: number,
-  ownerId: number,
-): Promise<number> {
-  const [{ id }] = await tx
-    .insert(projectsTable)
-    .values({ name, defaultPermissions, ownerId })
-    .returning({ id: projectsTable.id });
-
-  return id;
-}
-
-async function createRoles(
-  tx: PgAsyncTransaction<NodePgQueryResultHKT>,
-  projectId: number,
-): Promise<number[]> {
-  const ids = (
-    await tx
-      .insert(rolesTable)
-      .values([
-        { name: "Admin", permissions: 511, projectId },
-        { name: "Developer", permissions: 2, projectId },
-        { name: "Viewer", permissions: 0, projectId },
-      ])
-      .returning({ id: rolesTable.id })
-  ).map((r) => r.id);
-
-  return ids;
-}
-
-async function createColumns(
-  tx: PgAsyncTransaction<NodePgQueryResultHKT>,
-  projectId: number,
-): Promise<number[]> {
-  const ids = (
-    await tx
-      .insert(columnsTable)
-      .values([
-        { name: "To Do", position: 0, projectId },
-        { name: "Doing", position: 1, projectId },
-        { name: "Done", position: 2, projectId },
-      ])
-      .returning({ id: columnsTable.id })
-  ).map((r) => r.id);
-
-  return ids;
-}
-
-async function createLabels(
-  tx: PgAsyncTransaction<NodePgQueryResultHKT>,
-  projectId: number,
-): Promise<number[]> {
-  const ids = (
-    await tx
-      .insert(labelsTable)
-      .values([
-        { name: "Frontend", projectId },
-        { name: "Backend", projectId },
-        { name: "Performance", projectId },
-        { name: "Feature", projectId },
-        { name: "Bug", projectId },
-        { name: "Refactor", projectId },
-      ])
-      .returning({ id: labelsTable.id })
-  ).map((r) => r.id);
-
-  return ids;
-}
-
-async function createNewTask(
-  tx: PgAsyncTransaction<NodePgQueryResultHKT>,
-  title: string,
-  description: string,
-  columnId: number,
-  creatorId: number,
-): Promise<number> {
-  return await tx.transaction(async (taskTx) => {
-    await taskTx
-      .select()
-      .from(columnsTable)
-      .where(eq(columnsTable.id, columnId))
-      .for("no key update");
-
-    // Shift over all the other tasks.
-    await taskTx
-      .update(tasksTable)
-      .set({ position: sql`${tasksTable.position} + 1` })
-      .where(eq(tasksTable.columnId, columnId));
-
-    const [{ id: taskId }] = await taskTx
-      .insert(tasksTable)
-      .values({
-        title,
-        description,
-        position: 0,
-        columnId,
-        creatorId,
-      })
-      .returning({ id: tasksTable.id });
-
-    return taskId;
-  });
-}
-
-async function addMembers(
-  tx: PgAsyncTransaction<NodePgQueryResultHKT>,
-  projectId: number,
-  userIds: number[],
-  roleIds: number[],
-): Promise<number[]> {
-  const [{ id: ownerId }] = await tx
-    .select({ id: projectsTable.ownerId })
-    .from(projectsTable)
-    .where(eq(projectsTable.id, projectId));
-
-  const memberIds: number[] = [ownerId];
-  for (let i = 0; i < randomInt(MAX_USERS_PER_PROJECT); i++) {
-    const allowedUserIds = userIds.filter((id) => !memberIds.includes(id));
-    // Exit loop if there are no more available users
-    if (allowedUserIds.length === 0) break;
-    const newMemberId = allowedUserIds[randomInt(allowedUserIds.length)];
-    await tx
-      .insert(projectMembershipsTable)
-      // roleIds.length + 1 so undefined is possible (no role)
-      .values({
-        userId: newMemberId,
-        projectId,
-        roleId: roleIds[randomInt(roleIds.length + 1)],
-      });
-    memberIds.push(newMemberId);
+async function bulkInsert<T>(
+  values: T[],
+  batchSize: number,
+  insertFunction: (rows: T[]) => Promise<void>,
+) {
+  for (let i = 0; i < values.length; i += batchSize) {
+    const toInsert = values.slice(i, i + batchSize);
+    await insertFunction(toInsert);
   }
-
-  return memberIds;
 }
 
 await db.transaction(async (tx) => {
   console.log("Creating users...");
-  const users: INewUser[] = [];
+  const users: (typeof usersTable.$inferInsert)[] = [];
   for (let i = 0; i < USERS; i++) {
     users.push({ username: `user${i}`, email: `email${i}@garten.com`, password: `password${i}` });
-
-    // Create a password reset link for the user
-    await tx.insert(passwordResetLinkTable).values({
-      hash: hash("sha512", `${i}`, "buffer"),
-      userId,
-    });
   }
 
-  await tx.bulkInsert(usersTable, users);
+  // Add users
+  let userIds: number[] = [];
+  await bulkInsert(users, 5000, async (rows) => {
+    userIds = userIds.concat(
+      (await tx.insert(usersTable).values(rows).returning({ id: usersTable.id })).map((r) => r.id),
+    );
+  });
+
+  // Add a password reset link for each
+  console.log("Creating password reset links...");
+  await bulkInsert(
+    userIds.map((id) => {
+      return {
+        hash: hash("sha512", `${id}`, "buffer"),
+        userId: id,
+      };
+    }),
+    10000,
+    async (rows) => {
+      await tx.insert(passwordResetLinkTable).values(rows);
+    },
+  );
 
   console.log("Creating projects...");
-  const projectIds: number[] = [];
+  const projectsToCreate: (typeof projectsTable.$inferInsert)[] = [];
   for (let i = 0; i < PROJECTS; i++) {
-    projectIds.push(await createProject(tx, `project${i}`, 0, userIds[randomInt(userIds.length)]));
-  }
-
-  console.log("Filling projects with data...");
-  let projectNumber = 1;
-  for (const projectId of projectIds) {
-    // Create roles
-    const roleIds = await createRoles(tx, projectId);
-    // Create columns
-    const columnIds = await createColumns(tx, projectId);
-    // Create labels
-    const labelIds = await createLabels(tx, projectId);
-    // Add members
-    const memberIds = await addMembers(tx, projectId, userIds, roleIds);
-    const taskIds: number[] = [];
-
-    // Add tasks
-    for (const columnId of columnIds) {
-      for (let i = 0; i < TASKS_PER_COLUMN; i++) {
-        const taskId = await createNewTask(
-          tx,
-          `Task${i}`,
-          `Description of task${i}`,
-          columnId,
-          memberIds[randomInt(memberIds.length)],
-        );
-        taskIds.push(taskId);
-      }
-    }
-
-    for (const taskId of taskIds) {
-      // Add labels to task
-      await tx.insert(labelingsTable).values({
-        taskId,
-        labelId: labelIds[randomInt(labelIds.length)],
-      });
-      // Add comments to task
-      for (let i = 0; i < randomInt(MAX_COMMENTS_PER_TASK); i++) {
-        await tx.insert(commentsTable).values({
-          content: `Comment ${i}`,
-          taskId,
-          // memberIds.length + 1 so undefined is possible (meaning deleted user)
-          creatorId: memberIds[randomInt(memberIds.length + 1)],
-        });
-      }
-
-      const assigneeIds: number[] = [];
-      // Assign users to tasks
-      for (let i = 0; i < randomInt(MAX_ASSIGNEES_PER_TASK); i++) {
-        const allowedAssignees = memberIds.filter((id) => !assigneeIds.includes(id));
-        // Exit loop if there are no more members to assign
-        if (allowedAssignees.length === 0) break;
-
-        const assigneeId = allowedAssignees[randomInt(allowedAssignees.length)];
-        await tx.insert(taskAssignmentsTable).values({
-          taskId,
-          userId: assigneeId,
-        });
-        assigneeIds.push(assigneeId);
-      }
-    }
-
-    // Create an invite link for the project
-    await tx.insert(inviteLinkTable).values({
-      code: `1nv1T3${projectId}`,
-      isSingleUse: randomInt(2) === 0,
-      projectId,
+    projectsToCreate.push({
+      name: `project${i}`,
+      defaultPermissions: 0,
+      ownerId: userIds[randomInt(userIds.length)],
     });
-    console.log(`Project ${projectNumber} done`);
-    projectNumber++;
   }
+
+  let projectData: { id: number; ownerId: number }[] = [];
+  await bulkInsert(projectsToCreate, 5000, async (rows) => {
+    projectData = projectData.concat(
+      await tx
+        .insert(projectsTable)
+        .values(rows)
+        .returning({ id: projectsTable.id, ownerId: projectsTable.ownerId }),
+    );
+  });
+
+  type ProjectData = {
+    ownerId: number;
+    roleIds: number[];
+    labelIds: number[];
+    memberIds: number[];
+    columnIds: number[];
+    taskIds: number[];
+  };
+
+  const projects: Map<number, ProjectData> = new Map(
+    projectData.map((d) => {
+      return [
+        d.id,
+        {
+          ownerId: d.ownerId,
+          roleIds: [],
+          labelIds: [],
+          memberIds: [d.ownerId],
+          columnIds: [],
+          taskIds: [],
+        },
+      ];
+    }),
+  );
+
+  console.log("Creating roles...");
+  const roles = projects
+    .keys()
+    .flatMap((projectId) => [
+      { name: "Admin", permissions: 511, projectId },
+      { name: "Developer", permissions: 2, projectId },
+      { name: "Viewer", permissions: 0, projectId },
+    ])
+    .toArray();
+
+  await bulkInsert(roles, 5000, async (rows) => {
+    (
+      await tx
+        .insert(rolesTable)
+        .values(rows)
+        .returning({ id: rolesTable.id, projectId: rolesTable.projectId })
+    ).forEach((r) => {
+      projects.get(r.projectId)!.roleIds.push(r.id);
+    });
+  });
+
+  const columnIdToProject: Map<number, ProjectData> = new Map();
+  console.log("Creating columns...");
+  const columns = projects
+    .keys()
+    .flatMap((projectId) => [
+      { name: "To Do", position: 0, projectId },
+      { name: "Doing", position: 1, projectId },
+      { name: "Done", position: 2, projectId },
+    ])
+    .toArray();
+
+  await bulkInsert(columns, 5000, async (rows) => {
+    (
+      await tx
+        .insert(columnsTable)
+        .values(rows)
+        .returning({ id: columnsTable.id, projectId: columnsTable.projectId })
+    ).forEach((r) => {
+      projects.get(r.projectId)!.columnIds.push(r.id);
+      columnIdToProject.set(r.id, projects.get(r.projectId)!);
+    });
+  });
+
+  console.log("Creating labels...");
+  const labels = projects
+    .keys()
+    .flatMap((projectId) => [
+      { name: "Frontend", projectId },
+      { name: "Backend", projectId },
+      { name: "Performance", projectId },
+      { name: "Feature", projectId },
+      { name: "Bug", projectId },
+      { name: "Refactor", projectId },
+    ])
+    .toArray();
+
+  await bulkInsert(labels, 5000, async (rows) => {
+    (
+      await tx
+        .insert(labelsTable)
+        .values(rows)
+        .returning({ id: labelsTable.id, projectId: labelsTable.projectId })
+    ).forEach((r) => {
+      projects.get(r.projectId)!.labelIds.push(r.id);
+    });
+  });
+
+  console.log("Creating memberships...");
+  const memberships = projects
+    .entries()
+    .flatMap(([projectId, project]) => {
+      const projectMemberships: (typeof projectMembershipsTable.$inferInsert)[] = [];
+      // If it's zero, only the owner is a member
+      for (let i = 0; i < randomInt(MAX_USERS_PER_PROJECT); i++) {
+        let chosenUserId = userIds[randomInt(userIds.length)];
+        // If this person is already a member, choose another one
+        while (project.memberIds.includes(chosenUserId)) {
+          chosenUserId = userIds[randomInt(userIds.length)];
+        }
+        project.memberIds.push(chosenUserId);
+
+        // length + 1 so undefined is possible (meaning no role)
+        projectMemberships.push({
+          projectId,
+          userId: chosenUserId,
+          roleId: project.roleIds[randomInt(project.roleIds.length + 1)],
+        });
+      }
+
+      return projectMemberships;
+    })
+    .toArray();
+
+  await bulkInsert(memberships, 5000, async (rows) => {
+    await tx.insert(projectMembershipsTable).values(rows);
+  });
+
+  console.log("Creating tasks...");
+  const tasks = projects
+    .values()
+    .flatMap((project, i) =>
+      project.columnIds.flatMap((columnId, j) => {
+        const columnTasks: (typeof tasksTable.$inferInsert)[] = [];
+        for (let k = 0; k < TASKS_PER_COLUMN; k++) {
+          columnTasks.push({
+            title: `Task ${i + j + k + 1}`,
+            description: `Description of task ${i + j + 1}`,
+            position: k,
+            columnId,
+            creatorId: project.memberIds[randomInt(project.memberIds.length)],
+          });
+        }
+
+        return columnTasks;
+      }),
+    )
+    .toArray();
+
+  await bulkInsert(tasks, 5000, async (rows) => {
+    (
+      await tx
+        .insert(tasksTable)
+        .values(rows)
+        .returning({ id: tasksTable.id, columnId: tasksTable.columnId })
+    ).forEach((r) => columnIdToProject.get(r.columnId)!.taskIds.push(r.id));
+  });
+
+  console.log("Adding labels...");
+  const labelings = projects
+    .values()
+    .flatMap((project) => {
+      return project.taskIds.map((taskId) => {
+        return {
+          taskId,
+          labelId: project.labelIds[randomInt(project.labelIds.length)],
+        };
+      });
+    })
+    .toArray();
+
+  await bulkInsert(labelings, 5000, async (rows) => {
+    await tx.insert(labelingsTable).values(rows);
+  });
+
+  console.log("Adding comments...");
+  const comments = projects
+    .values()
+    .flatMap((project, i) => {
+      return project.taskIds.flatMap((taskId, j) => {
+        const taskComments: (typeof commentsTable.$inferInsert)[] = [];
+        for (let k = 0; k < randomInt(MAX_COMMENTS_PER_TASK); k++) {
+          taskComments.push({
+            content: `Comment on task ${i + j + k}`,
+            taskId,
+            creatorId: project.memberIds[randomInt(project.memberIds.length)],
+          });
+        }
+
+        return taskComments;
+      });
+    })
+    .toArray();
+
+  await bulkInsert(comments, 5000, async (rows) => {
+    await tx.insert(commentsTable).values(rows);
+  });
+
+  console.log("Adding assignments...");
+  const assignments = projects
+    .values()
+    .flatMap((project) => {
+      return project.taskIds.flatMap((taskId) => {
+        const taskAssignments: (typeof taskAssignmentsTable.$inferInsert)[] = [];
+        const assigneeIds: number[] = [];
+        for (let i = 0; i < randomInt(MAX_ASSIGNEES_PER_TASK); i++) {
+          let chosenUserId = userIds[randomInt(userIds.length)];
+          // If this person is already assigned, choose another one
+          while (assigneeIds.includes(chosenUserId)) {
+            chosenUserId = userIds[randomInt(userIds.length)];
+          }
+          assigneeIds.push(chosenUserId);
+
+          taskAssignments.push({
+            taskId,
+            userId: chosenUserId,
+          });
+        }
+
+        return taskAssignments;
+      });
+    })
+    .toArray();
+
+  await bulkInsert(assignments, 5000, async (rows) => {
+    await tx.insert(taskAssignmentsTable).values(rows);
+  });
+
+  console.log("Creating invite links...");
+  const inviteLinks = projects
+    .keys()
+    .map((projectId) => {
+      return {
+        code: `1nv1T3${projectId}`,
+        isSingleUse: randomInt(2) === 0,
+        projectId,
+      };
+    })
+    .toArray();
+
+  await bulkInsert(inviteLinks, 5000, async (rows) => {
+    await tx.insert(inviteLinkTable).values(rows);
+  });
 });
 
+await db.$client.end();
 console.log("Done");

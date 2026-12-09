@@ -11,6 +11,7 @@ export const NewPermissions = z.strictObject({
   inviteUsers: z.boolean(),
   removeUsers: z.boolean(),
 });
+
 export type IPermissions = z.infer<typeof NewPermissions>;
 
 export class Permissions implements IPermissions {

@@ -3,7 +3,7 @@
     "target": "esnext",
     "module": "nodenext",
     "moduleResolution": "nodenext",
-    "lib": ["es2015"],
+    "lib": ["ESNext"],
 
     "rootDir": "src",
     "outDir": "dist",
