@@ -6,7 +6,7 @@ import { INewProject, Project } from "../types/project.js";
 export class Projects {
   async getUserProjects(userId: number): Promise<Pick<Project, "id" | "name">[]> {
     const projects = await db.query.projects.findMany({
-      where: { ownerId: userId },
+      where: { members: { id: userId } },
       columns: { id: true, name: true },
     });
 
