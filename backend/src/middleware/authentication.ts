@@ -1,13 +1,13 @@
-import type { Request, Response } from "express";
+import type { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
 import { config } from "../app/config.js";
 import { AuthenticatedController, AuthenticatedRequest } from "../types/authenticatedController.js";
 
 export function authenticate(controller: AuthenticatedController) {
-  return (req: Request, res: Response) => {
+  return async (req: Request, res: Response, _next: NextFunction) => {
+    let payload;
     try {
-      const payload = jwt.verify(req.cookies["token"], config.secret);
-      console.log(payload);
+      payload = jwt.verify(req.cookies["token"], config.secret);
       if (
         typeof payload === "string" ||
         !("userId" in payload) ||
@@ -15,13 +15,14 @@ export function authenticate(controller: AuthenticatedController) {
       ) {
         throw new Error("Invalid jwt payload");
       }
-
-      const authenticatedRequest: AuthenticatedRequest = Object.assign(req, {
-        userId: payload.userId,
-      });
-      controller(authenticatedRequest, res);
     } catch {
       res.status(401).json({ reason: "Unauthenticated" });
+      return;
     }
+
+    const authenticatedRequest: AuthenticatedRequest = Object.assign(req, {
+      userId: payload.userId,
+    });
+    await controller(authenticatedRequest, res);
   };
 }

@@ -4,4 +4,4 @@ export interface AuthenticatedRequest extends Request {
   userId: number;
 }
 
-export type AuthenticatedController = (req: AuthenticatedRequest, res: Response) => void;
+export type AuthenticatedController = (req: AuthenticatedRequest, res: Response) => Promise<void>;
