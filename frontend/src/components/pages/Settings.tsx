@@ -1,3 +1,4 @@
+import ProfilePictureChange from "../popups/ProfilePictureChange";
 import NavBar from "../NavBar";
 import HeadingSmall from "../HeadingSmall";
 import Heading from "../Heading";
@@ -9,6 +10,10 @@ import { useState } from "react";
 
 export default function Settings() {
   const [page, setPage] = useState("account");
+
+  function handleOpen() {}
+
+  function handleClick() {}
 
   return (
     <div className="h-screen overflow-hidden bg-gray">
@@ -55,7 +60,7 @@ export default function Settings() {
               </div>
             </div>
             <div className="mt-40 text-right">
-              <PrimaryButtonLarge label="Save" />
+              <PrimaryButtonLarge label="Save" onClick={handleClick} />
             </div>
           </div>
         )}
@@ -65,21 +70,24 @@ export default function Settings() {
         {page == "profile" && (
           <div className="w-full px-32 py-16">
             <Heading text="Profile Settings" align="left" />
-            <div className="mt-16 flex gap-x-[30rem] rounded-full bg-mediumgray p-4">
+            <div className="mt-16 flex justify-between rounded-full bg-mediumgray p-4">
               <div className="flex gap-x-4">
                 <ProfileButtonLarge />
                 <p className="content-center text-3xl text-primary">Username</p>
               </div>
               <div className="flex content-center gap-x-4">
-                <PrimaryButtonLarge label="Change Username" />
-                <PrimaryButtonLarge label="Change Picture" />
+                <PrimaryButtonLarge label="Change Username" onClick={handleOpen} />
+                <PrimaryButtonLarge label="Change Picture" onClick={handleOpen} />
               </div>
             </div>
             <div className="mt-[26rem] text-right">
-              <PrimaryButtonLarge label="Save" />
+              <PrimaryButtonLarge label="Save" onClick={handleClick} />
             </div>
           </div>
         )}
+        <div className="absolute">
+          <ProfilePictureChange />
+        </div>
       </div>
     </div>
   );
