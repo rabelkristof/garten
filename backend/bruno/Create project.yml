@@ -1,0 +1,77 @@
+info:
+  name: Create project
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://localhost:3000/projects
+  body:
+    type: json
+    data: |-
+      {
+        "name": "test project",
+        "columns": [
+          {
+            "name": "To do",
+            "position": 0
+          },
+          {
+            "name": "Doing",
+            "position": 1
+          },
+          {
+            "name": "Done",
+            "position": 2
+          }
+        ],
+        "roles": [
+          {
+            "name": "Admin",
+            "permissions": {
+              "createEditDeleteColumns": true,
+              "createEditDeleteTasks": true,
+              "editDeleteOthersTasks": true,
+              "createEditDeleteLabels": true,
+              "assignDeassignLabelsForOthersTasks": true,
+              "assignUsersToOthersTasks": true,
+              "deassignUsersFromOthersTasks": true,
+              "inviteUsers": true,
+              "removeUsers": true
+            }
+          },
+          {
+            "name": "Developer",
+            "permissions": {
+              "createEditDeleteColumns": false,
+              "createEditDeleteTasks": true,
+              "editDeleteOthersTasks": false,
+              "createEditDeleteLabels": false,
+              "assignDeassignLabelsForOthersTasks": true,
+              "assignUsersToOthersTasks": true,
+              "deassignUsersFromOthersTasks": false,
+              "inviteUsers": false,
+              "removeUsers": false
+            }
+          }
+        ],
+        "defaultPermissions": {
+          "createEditDeleteColumns": false,
+          "createEditDeleteTasks": false,
+          "editDeleteOthersTasks": false,
+          "createEditDeleteLabels": false,
+          "assignDeassignLabelsForOthersTasks": false,
+          "assignUsersToOthersTasks": false,
+          "deassignUsersFromOthersTasks": false,
+          "inviteUsers": false,
+          "removeUsers": false
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
