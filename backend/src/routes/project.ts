@@ -4,6 +4,6 @@ import { getProjects } from "../controllers/project.js";
 
 const router = Router();
 
-router.get("/projects", authenticate, getProjects);
+router.get("/projects", authenticate(getProjects));
 
 export default router;

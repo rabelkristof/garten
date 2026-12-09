@@ -14,14 +14,15 @@ import {
   usersTable,
 } from "./schema.js";
 import { hash } from "crypto";
+import argon2 from "argon2";
 
 // If you increase these too much it will oom so i don't recommend doing that
-const USERS = 100000;
-const PROJECTS = 5000;
-const TASKS_PER_COLUMN = 20;
-const MAX_USERS_PER_PROJECT = 100;
-const MAX_COMMENTS_PER_TASK = 10;
-const MAX_ASSIGNEES_PER_TASK = 3;
+const USERS = 1000;
+const PROJECTS = 50;
+const TASKS_PER_COLUMN = 10;
+const MAX_USERS_PER_PROJECT = 10;
+const MAX_COMMENTS_PER_TASK = 5;
+const MAX_ASSIGNEES_PER_TASK = 2;
 
 function randomInt(max: number): number {
   return Math.floor(Math.random() * max);
@@ -42,7 +43,11 @@ await db.transaction(async (tx) => {
   console.log("Creating users...");
   const users: (typeof usersTable.$inferInsert)[] = [];
   for (let i = 0; i < USERS; i++) {
-    users.push({ username: `user${i}`, email: `email${i}@garten.com`, password: `password${i}` });
+    users.push({
+      username: `user${i}`,
+      email: `email${i}@garten.com`,
+      password: await argon2.hash(`password${i}`),
+    });
   }
 
   // Add users
