@@ -42,6 +42,7 @@ export const relations = defineRelations(
         from: r.projects.ownerId,
         to: r.users.id,
         alias: "owner",
+        optional: false,
       }),
       members: r.many.users({
         from: r.projects.id.through(r.memberships.projectId),
@@ -95,22 +96,30 @@ export const relations = defineRelations(
       project: r.one.projects({
         from: r.inviteLinks.projectId,
         to: r.projects.id,
+        optional: false,
       }),
     },
     passwordResetLinks: {
       user: r.one.users({
         from: r.passwordResetLinks.userId,
         to: r.users.id,
+        optional: false,
       }),
     },
     memberships: {
       project: r.one.projects({
         from: r.memberships.projectId,
         to: r.projects.id,
+        optional: false,
       }),
       role: r.one.roles({
         from: r.memberships.roleId,
         to: r.roles.id,
+      }),
+      user: r.one.users({
+        from: r.memberships.userId,
+        to: r.users.id,
+        optional: false,
       }),
     },
   }),

@@ -1,10 +1,9 @@
-import { InternalUser } from "../types/user.js";
-import { type INewUser } from "../types/account.js";
+import { InternalUser, type INewUser } from "../types/user.js";
 import db from "../db/db.js";
 import { usersTable } from "../db/schema.js";
 import argon2 from "argon2";
 
-export class Users {
+export class UserManager {
   async createUser(
     user: INewUser,
   ): Promise<Omit<InternalUser, "password"> | { usernameTaken: boolean; emailTaken: boolean }> {

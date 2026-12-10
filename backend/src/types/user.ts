@@ -1,4 +1,5 @@
 import z from "zod";
+import { Role } from "./role.js";
 
 export type InternalUser = {
   id: number;
@@ -9,6 +10,9 @@ export type InternalUser = {
 };
 
 export type ExposableUser = Omit<InternalUser, "email" | "password">;
+export type ExposableUserWithRole = Omit<InternalUser, "email" | "password"> & {
+  role: Omit<Role, "permissions"> | null;
+};
 
 export const NewUser = z.strictObject({
   username: z

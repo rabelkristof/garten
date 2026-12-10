@@ -1,12 +1,12 @@
 import type { Request, Response } from "express";
 import { LoginInfo } from "../types/account.js";
-import { Users } from "../managers/users.js";
+import { UserManager } from "../managers/usermanager.js";
 import { config } from "../app/config.js";
 import jwt from "jsonwebtoken";
 import argon2 from "argon2";
 import { NewUser } from "../types/user.js";
 
-const users = new Users();
+const users = new UserManager();
 export async function register(req: Request, res: Response) {
   const newUser = NewUser.parse(req.body);
 

@@ -1,10 +1,10 @@
 import z from "zod";
 import type { Response } from "express";
-import { Projects } from "../managers/projects.js";
+import { ProjectManager } from "../managers/projectmanager.js";
 import { AuthenticatedRequest } from "../types/authenticatedController.js";
 import { NewProject } from "../types/project.js";
 
-const projects = new Projects();
+const projects = new ProjectManager();
 export async function getProjects(req: AuthenticatedRequest, res: Response) {
   const results = await projects.getUserProjects(req.userId);
 
@@ -33,4 +33,15 @@ export async function getProject(req: AuthenticatedRequest, res: Response) {
   }
 
   res.status(200).json(project);
+}
+
+export async function getProjectMembers(req: AuthenticatedRequest, res: Response) {
+  const projectId = z.parse(z.int(), Number(req.params.projectId));
+
+  const members = await projects.getProjectMembers(projectId, req.userId);
+  if (!members) {
+    res.status(401).json({ reason: "Project not found" });
+  }
+
+  res.status(200).json(members);
 }

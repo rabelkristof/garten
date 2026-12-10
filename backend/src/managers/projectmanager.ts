@@ -2,8 +2,9 @@ import db from "../db/db.js";
 import { columnsTable, projectsTable, rolesTable } from "../db/schema.js";
 import { numberFromPermissions, permissionsFromNumber } from "../types/permissions.js";
 import { INewProject, Project } from "../types/project.js";
+import { ExposableUserWithRole } from "../types/user.js";
 
-export class Projects {
+export class ProjectManager {
   async getUserProjects(userId: number): Promise<Pick<Project, "id" | "name">[]> {
     const projects = await db.query.projects.findMany({
       where: { members: { id: userId } },
@@ -56,12 +57,12 @@ export class Projects {
     return id;
   }
 
-  async getProject(projectId: number, userId: number): Promise<Project | undefined> {
+  async getProject(projectId: number, requesterId: number): Promise<Project | undefined> {
     const project = await db.query.projects.findFirst({
       where: {
         id: projectId,
         members: {
-          id: userId,
+          id: requesterId,
         },
       },
       with: {
@@ -96,5 +97,54 @@ export class Projects {
       columns: project.columns,
       defaultPermissions: permissionsFromNumber(project.defaultPermissions),
     };
+  }
+
+  async getProjectMembers(
+    projectId: number,
+    requesterId: number,
+  ): Promise<ExposableUserWithRole[] | undefined> {
+    const memberships = await db.query.memberships.findMany({
+      where: {
+        project: {
+          id: projectId,
+          members: {
+            id: requesterId,
+          },
+        },
+      },
+      columns: {},
+      with: {
+        user: {
+          columns: {
+            id: true,
+            username: true,
+            profilePicture: true,
+          },
+        },
+        role: {
+          columns: {
+            id: true,
+            name: true,
+          },
+        },
+      },
+    });
+
+    // This means the user is not a member of that project,
+    // since there will always be at least 1 member (the owner)
+    if (memberships.length === 0) {
+      return undefined;
+    }
+
+    return memberships.map((m) => {
+      return {
+        ...m.user,
+        role: m.role
+          ? {
+              ...m.role,
+            }
+          : null,
+      };
+    });
   }
 }
