@@ -43,7 +43,7 @@ export default function NewProject() {
       <div className="px-32 py-8">
         <div className="flex justify-end">
           <div className="ml-8">
-            <PrimaryButtonLarge label="Create Project" />
+            <PrimaryButtonLarge label="Create Project" onClick={() => {}} />
           </div>
         </div>
       </div>

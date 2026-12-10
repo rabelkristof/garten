@@ -1,18 +1,9 @@
-import { useState, type EventHandler } from "react";
 import PrimaryButton from "../PrimaryButton";
 
-export default function ProfilePictureChange() {
-  const [open, setOpen] = useState(false);
-
-  function handleOpen() {
-    setOpen(true);
+export default function ProfilePictureModal(props: { onClose: () => void }) {
+  function handleClick() {
+    document.getElementById("file-input").click();
   }
-
-  function handleClose() {
-    setOpen(false);
-  }
-
-  function handleClick() {}
 
   return (
     <div className="flex flex-col gap-y-4 rounded-2xl bg-background p-8 text-center">
@@ -20,10 +11,11 @@ export default function ProfilePictureChange() {
         className="cursor-pointer rounded-2xl border-2 border-lightgray px-12 py-24"
         onClick={handleClick}
       >
+        <input type="file" className="hidden" id="file-input" />
         <p className="text-muted">Upload profile picture here</p>
       </div>
       <div>
-        <PrimaryButton label="Done" onClick={handleClick} />
+        <PrimaryButton label="Done" onClick={props.onClose} />
       </div>
     </div>
   );

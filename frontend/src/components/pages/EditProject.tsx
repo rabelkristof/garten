@@ -43,7 +43,7 @@ export default function EditProject() {
       <div className="px-32 py-8">
         <div className="flex justify-end">
           <div className="ml-8">
-            <PrimaryButtonLarge label="Save Changes" />
+            <PrimaryButtonLarge label="Save Changes" onClick={() => {}} />
           </div>
         </div>
       </div>

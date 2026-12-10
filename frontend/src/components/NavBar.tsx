@@ -10,7 +10,7 @@ export default function NavBar() {
       </div>
       <div className="flex w-[19rem] justify-between text-right">
         <SecondaryButton label="Log In" />
-        <PrimaryButton label="Sign Up" />
+        <PrimaryButton label="Sign Up" onClick={() => {}} />
       </div>
     </nav>
   );

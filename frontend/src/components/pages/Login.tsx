@@ -25,7 +25,7 @@ export default function Login() {
         <div className="flex justify-end">
           <Hyperlink href="#" text="Don't have an account?" />
           <div className="ml-8">
-            <PrimaryButtonLarge label="Log In" />
+            <PrimaryButtonLarge label="Log In" onClick={() => {}} />
           </div>
         </div>
       </div>

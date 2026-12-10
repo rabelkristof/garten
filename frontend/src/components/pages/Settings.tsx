@@ -1,4 +1,7 @@
-import ProfilePictureChange from "../popups/ProfilePictureChange";
+import ProfileMenu from "../popups/ProfileMenu";
+import ProfilePictureModal from "../popups/ProfilePictureModal";
+import UsernameModal from "../popups/UsernameModal";
+
 import NavBar from "../NavBar";
 import HeadingSmall from "../HeadingSmall";
 import Heading from "../Heading";
@@ -12,6 +15,8 @@ export default function Settings() {
   const [page, setPage] = useState("account");
 
   function handleOpen() {}
+
+  function handleClose() {}
 
   function handleClick() {}
 
@@ -85,9 +90,10 @@ export default function Settings() {
             </div>
           </div>
         )}
-        <div className="absolute">
-          <ProfilePictureChange />
-        </div>
+
+        {/* <div className="absolute">
+          <ProfileMenu></ProfileMenu>
+        </div> */}
       </div>
     </div>
   );
