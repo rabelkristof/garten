@@ -633,14 +633,6 @@ video {
   margin-top: 26rem;
 }
 
-.ml-96 {
-  margin-left: 24rem;
-}
-
-.ml-\[100vh\] {
-  margin-left: 100vh;
-}
-
 .flex {
   display: flex;
 }
@@ -904,6 +896,11 @@ video {
   padding-right: 14rem;
 }
 
+.px-6 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
 .px-8 {
   padding-left: 2rem;
   padding-right: 2rem;
@@ -972,11 +969,6 @@ video {
 .py-\[120px\] {
   padding-top: 120px;
   padding-bottom: 120px;
-}
-
-.px-6 {
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
 }
 
 .pt-14 {
