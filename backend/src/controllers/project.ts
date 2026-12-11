@@ -50,11 +50,23 @@ export async function getProjectMembers(req: AuthenticatedRequest, res: Response
 export async function getOwnProjectData(req: AuthenticatedRequest, res: Response) {
   const projectId = z.parse(z.int(), Number(req.params.projectId));
 
-  const memberData = await projects.getProjectMemberData(req.userId, projectId);
+  const memberData = await projects.getProjectMemberData(projectId, req.userId);
   if (!memberData) {
     res.status(404).json({ reason: "Project not found" });
     return;
   }
 
   res.status(200).json(memberData);
+}
+
+export async function getProjectLabels(req: AuthenticatedRequest, res: Response) {
+  const projectId = z.parse(z.int(), Number(req.params.projectId));
+
+  const labels = await projects.getLabels(projectId, req.userId);
+  if (!labels) {
+    res.status(404).json({ reason: "Project not found" });
+    return;
+  }
+
+  res.status(200).json(labels);
 }

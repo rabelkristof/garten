@@ -1,5 +1,6 @@
 import db from "../db/db.js";
 import { columnsTable, projectsTable, rolesTable } from "../db/schema.js";
+import { Label } from "../types/label.js";
 import { numberFromPermissions, permissionsFromNumber } from "../types/permissions.js";
 import { INewProject, Project } from "../types/project.js";
 import { ExposableUserWithRole, ExposableUserWithRoleAndPermissions } from "../types/user.js";
@@ -149,8 +150,8 @@ export class ProjectManager {
   }
 
   async getProjectMemberData(
-    userId: number,
     projectId: number,
+    userId: number,
   ): Promise<ExposableUserWithRoleAndPermissions | undefined> {
     const membership = await db.query.memberships.findFirst({
       where: {
@@ -202,5 +203,31 @@ export class ProjectManager {
         : null,
       permissions: permissionsFromNumber(mergedPermissions),
     };
+  }
+
+  async getLabels(projectId: number, requesterId: number): Promise<Label[] | undefined> {
+    const project = await db.query.projects.findFirst({
+      where: {
+        id: projectId,
+        members: {
+          id: requesterId,
+        },
+      },
+      columns: {},
+      with: {
+        labels: {
+          columns: {
+            id: true,
+            name: true,
+          },
+        },
+      },
+    });
+
+    if (!project) {
+      return undefined;
+    }
+
+    return project.labels;
   }
 }
