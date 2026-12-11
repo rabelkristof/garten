@@ -2,7 +2,7 @@ import db from "../db/db.js";
 import { columnsTable, projectsTable, rolesTable } from "../db/schema.js";
 import { numberFromPermissions, permissionsFromNumber } from "../types/permissions.js";
 import { INewProject, Project } from "../types/project.js";
-import { ExposableUserWithRole } from "../types/user.js";
+import { ExposableUserWithRole, ExposableUserWithRoleAndPermissions } from "../types/user.js";
 
 export class ProjectManager {
   async getUserProjects(userId: number): Promise<Pick<Project, "id" | "name">[]> {
@@ -146,5 +146,61 @@ export class ProjectManager {
           : null,
       };
     });
+  }
+
+  async getProjectMemberData(
+    userId: number,
+    projectId: number,
+  ): Promise<ExposableUserWithRoleAndPermissions | undefined> {
+    const membership = await db.query.memberships.findFirst({
+      where: {
+        project: {
+          id: projectId,
+          members: {
+            id: userId,
+          },
+        },
+      },
+      columns: {},
+      with: {
+        user: {
+          columns: {
+            id: true,
+            username: true,
+            profilePicture: true,
+          },
+        },
+        role: {
+          columns: {
+            id: true,
+            name: true,
+            permissions: true,
+          },
+        },
+        project: {
+          columns: {
+            defaultPermissions: true,
+          },
+        },
+      },
+    });
+
+    if (!membership) {
+      return undefined;
+    }
+
+    const mergedPermissions =
+      (membership.role?.permissions ?? 0) | membership.project.defaultPermissions;
+
+    return {
+      ...membership.user,
+      role: membership.role
+        ? {
+            id: membership.role?.id,
+            name: membership.role?.name,
+          }
+        : null,
+      permissions: permissionsFromNumber(mergedPermissions),
+    };
   }
 }

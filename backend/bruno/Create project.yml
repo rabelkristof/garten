@@ -36,8 +36,8 @@ http:
               "assignDeassignLabelsForOthersTasks": true,
               "assignUsersToOthersTasks": true,
               "deassignUsersFromOthersTasks": true,
-              "inviteUsers": true,
-              "removeUsers": true
+              "inviteUsers": false,
+              "removeUsers": false
             }
           },
           {
