@@ -14,14 +14,31 @@ import { useState } from "react";
 export default function Settings() {
   const [page, setPage] = useState("account");
 
-  function handleOpen() {}
+  const [pfpOpen, SetPfpOpen] = useState(false);
+  const [usernameOpen, SetUsernameOpen] = useState(false);
 
-  function handleClose() {}
+  function handlePfpOpen() {
+    SetPfpOpen(true);
+  }
+
+  function handlePfpClose() {
+    SetPfpOpen(false);
+  }
+
+  function handleUsernameOpen() {
+    SetUsernameOpen(true);
+  }
+
+  function handleUsernameClose() {
+    SetUsernameOpen(false);
+  }
 
   function handleClick() {}
 
   return (
     <div className="h-screen overflow-hidden bg-gray">
+      <ProfilePictureModal isOpen={pfpOpen} onClose={handlePfpClose} />
+      <UsernameModal isOpen={usernameOpen} onClose={handleUsernameClose} />
       <NavBar />
       <div className="flex">
         <div className="flex h-screen w-96 select-none flex-col gap-y-6 bg-lightgray px-16 py-12">
@@ -81,8 +98,8 @@ export default function Settings() {
                 <p className="content-center text-3xl text-primary">Username</p>
               </div>
               <div className="flex content-center gap-x-4">
-                <PrimaryButtonLarge label="Change Username" onClick={handleOpen} />
-                <PrimaryButtonLarge label="Change Picture" onClick={handleOpen} />
+                <PrimaryButtonLarge label="Change Username" onClick={handleUsernameOpen} />
+                <PrimaryButtonLarge label="Change Picture" onClick={handlePfpOpen} />
               </div>
             </div>
             <div className="mt-[26rem] text-right">
@@ -90,10 +107,6 @@ export default function Settings() {
             </div>
           </div>
         )}
-
-        {/* <div className="absolute">
-          <ProfileMenu></ProfileMenu>
-        </div> */}
       </div>
     </div>
   );
