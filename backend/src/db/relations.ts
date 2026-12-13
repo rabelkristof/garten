@@ -62,10 +62,28 @@ export const relations = defineRelations(
         to: r.labels.projectId,
       }),
     },
+    roles: {
+      project: r.one.projects({
+        from: r.roles.projectId,
+        to: r.projects.id,
+        optional: false,
+      }),
+    },
     columns: {
+      project: r.one.projects({
+        from: r.columns.projectId,
+        to: r.projects.id,
+        optional: false,
+      }),
       tasks: r.many.tasks({
         from: r.columns.id,
         to: r.tasks.columnId,
+      }),
+    },
+    labels: {
+      project: r.one.projects({
+        from: r.labels.projectId,
+        to: r.projects.id,
       }),
     },
     tasks: {
@@ -84,6 +102,11 @@ export const relations = defineRelations(
       labels: r.many.labels({
         from: r.tasks.id.through(r.labelings.taskId),
         to: r.labels.id.through(r.labelings.labelId),
+      }),
+      column: r.one.columns({
+        from: r.tasks.columnId,
+        to: r.columns.id,
+        optional: false,
       }),
     },
     comments: {
