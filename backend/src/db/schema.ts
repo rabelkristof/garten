@@ -12,10 +12,27 @@ import {
   uniqueIndex,
   varchar,
 } from "drizzle-orm/pg-core";
+import {
+  numberFromPermissions,
+  permissionsFromNumber,
+  type Permissions,
+} from "../types/permissions.js";
 
 const citext = customType<{ data: string }>({
   dataType() {
     return "citext";
+  },
+});
+
+const permissions = customType<{ data: Permissions; driverData: number }>({
+  dataType() {
+    return "integer";
+  },
+  fromDriver(value: number): Permissions {
+    return permissionsFromNumber(value);
+  },
+  toDriver(value: Permissions): number {
+    return numberFromPermissions(value);
   },
 });
 
@@ -38,7 +55,7 @@ export const projectsTable = snakeCase.table(
   {
     id: bigint({ mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
     name: citext().notNull(),
-    defaultPermissions: integer().notNull(),
+    defaultPermissions: permissions().notNull(),
 
     ownerId: bigint({ mode: "number" })
       .notNull()
@@ -54,7 +71,7 @@ export const rolesTable = snakeCase.table(
   {
     id: bigint({ mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
     name: citext().notNull(),
-    permissions: integer().notNull(),
+    permissions: permissions().notNull(),
 
     projectId: bigint({ mode: "number" })
       .notNull()

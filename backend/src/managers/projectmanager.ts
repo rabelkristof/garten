@@ -1,9 +1,10 @@
 import db from "../db/db.js";
 import { columnsTable, projectsTable, rolesTable } from "../db/schema.js";
 import { Label } from "../types/label.js";
-import { numberFromPermissions, permissionsFromNumber } from "../types/permissions.js";
+import { mergePermissions } from "../types/permissions.js";
 import { INewProject, Project } from "../types/project.js";
-import { ExposableUserWithRole, ExposableUserWithRoleAndPermissions } from "../types/user.js";
+import { Role } from "../types/role.js";
+import { ExposableUserWithRole, ProjectUserData } from "../types/user.js";
 
 export class ProjectManager {
   async getUserProjects(userId: number): Promise<Pick<Project, "id" | "name">[]> {
@@ -21,7 +22,7 @@ export class ProjectManager {
         .insert(projectsTable)
         .values({
           name: project.name,
-          defaultPermissions: numberFromPermissions(project.defaultPermissions),
+          defaultPermissions: project.defaultPermissions,
           ownerId: project.ownerId,
         })
         .onConflictDoNothing()
@@ -46,7 +47,7 @@ export class ProjectManager {
         project.roles.map((r) => {
           return {
             name: r.name,
-            permissions: numberFromPermissions(r.permissions),
+            permissions: r.permissions,
             projectId,
           };
         }),
@@ -88,16 +89,7 @@ export class ProjectManager {
       },
     });
 
-    if (!project) {
-      return undefined;
-    }
-
-    return {
-      id: project.id,
-      name: project.name,
-      columns: project.columns,
-      defaultPermissions: permissionsFromNumber(project.defaultPermissions),
-    };
+    return project;
   }
 
   async getProjectMembers(
@@ -152,7 +144,7 @@ export class ProjectManager {
   async getProjectMemberData(
     projectId: number,
     userId: number,
-  ): Promise<ExposableUserWithRoleAndPermissions | undefined> {
+  ): Promise<ProjectUserData | undefined> {
     const membership = await db.query.memberships.findFirst({
       where: {
         project: {
@@ -181,6 +173,7 @@ export class ProjectManager {
         project: {
           columns: {
             defaultPermissions: true,
+            ownerId: true,
           },
         },
       },
@@ -190,8 +183,9 @@ export class ProjectManager {
       return undefined;
     }
 
-    const mergedPermissions =
-      (membership.role?.permissions ?? 0) | membership.project.defaultPermissions;
+    const mergedPermissions = membership.role
+      ? mergePermissions(membership.role.permissions, membership.project.defaultPermissions)
+      : membership.project.defaultPermissions;
 
     return {
       ...membership.user,
@@ -199,9 +193,10 @@ export class ProjectManager {
         ? {
             id: membership.role?.id,
             name: membership.role?.name,
+            isOwner: membership.project.ownerId === userId,
           }
         : null,
-      permissions: permissionsFromNumber(mergedPermissions),
+      permissions: mergedPermissions,
     };
   }
 
@@ -229,5 +224,32 @@ export class ProjectManager {
     }
 
     return project.labels;
+  }
+
+  async getRoles(projectId: number, requesterId: number): Promise<Role[] | undefined> {
+    const project = await db.query.projects.findFirst({
+      where: {
+        id: projectId,
+        members: {
+          id: requesterId,
+        },
+      },
+      columns: {},
+      with: {
+        roles: {
+          columns: {
+            id: true,
+            name: true,
+            permissions: true,
+          },
+        },
+      },
+    });
+
+    if (!project) {
+      return undefined;
+    }
+
+    return project.roles;
   }
 }

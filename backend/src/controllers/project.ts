@@ -1,8 +1,7 @@
-import z from "zod";
 import type { Response } from "express";
 import { ProjectManager } from "../managers/projectmanager.js";
-import { AuthenticatedRequest } from "../types/authenticatedController.js";
 import { NewProject } from "../types/project.js";
+import { AuthenticatedRequest, AuthenticatedRequestWithProject } from "../types/requesttypes.js";
 
 const projects = new ProjectManager();
 export async function getProjects(req: AuthenticatedRequest, res: Response) {
@@ -23,10 +22,8 @@ export async function createProject(req: AuthenticatedRequest, res: Response) {
   res.status(201).json({ id: projectId });
 }
 
-export async function getProject(req: AuthenticatedRequest, res: Response) {
-  const projectId = z.parse(z.int(), Number(req.params.projectId));
-
-  const project = await projects.getProject(projectId, req.userId);
+export async function getProject(req: AuthenticatedRequestWithProject, res: Response) {
+  const project = await projects.getProject(req.projectId, req.userId);
   if (!project) {
     res.status(404).json({ reason: "Project not found" });
     return;
@@ -35,10 +32,8 @@ export async function getProject(req: AuthenticatedRequest, res: Response) {
   res.status(200).json(project);
 }
 
-export async function getProjectMembers(req: AuthenticatedRequest, res: Response) {
-  const projectId = z.parse(z.int(), Number(req.params.projectId));
-
-  const members = await projects.getProjectMembers(projectId, req.userId);
+export async function getProjectMembers(req: AuthenticatedRequestWithProject, res: Response) {
+  const members = await projects.getProjectMembers(req.projectId, req.userId);
   if (!members) {
     res.status(404).json({ reason: "Project not found" });
     return;
@@ -47,10 +42,8 @@ export async function getProjectMembers(req: AuthenticatedRequest, res: Response
   res.status(200).json(members);
 }
 
-export async function getOwnProjectData(req: AuthenticatedRequest, res: Response) {
-  const projectId = z.parse(z.int(), Number(req.params.projectId));
-
-  const memberData = await projects.getProjectMemberData(projectId, req.userId);
+export async function getOwnProjectData(req: AuthenticatedRequestWithProject, res: Response) {
+  const memberData = await projects.getProjectMemberData(req.projectId, req.userId);
   if (!memberData) {
     res.status(404).json({ reason: "Project not found" });
     return;
@@ -59,14 +52,22 @@ export async function getOwnProjectData(req: AuthenticatedRequest, res: Response
   res.status(200).json(memberData);
 }
 
-export async function getProjectLabels(req: AuthenticatedRequest, res: Response) {
-  const projectId = z.parse(z.int(), Number(req.params.projectId));
-
-  const labels = await projects.getLabels(projectId, req.userId);
+export async function getProjectLabels(req: AuthenticatedRequestWithProject, res: Response) {
+  const labels = await projects.getLabels(req.projectId, req.userId);
   if (!labels) {
     res.status(404).json({ reason: "Project not found" });
     return;
   }
 
   res.status(200).json(labels);
+}
+
+export async function getProjectRoles(req: AuthenticatedRequestWithProject, res: Response) {
+  const roles = await projects.getRoles(req.projectId, req.userId);
+  if (!roles) {
+    res.status(404).json({ reason: "Project not found" });
+    return;
+  }
+
+  res.status(200).json(roles);
 }

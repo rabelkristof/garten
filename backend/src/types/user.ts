@@ -11,10 +11,11 @@ export type InternalUser = {
 };
 
 export type ExposableUser = Omit<InternalUser, "email" | "password">;
-export type ExposableUserWithRole = Omit<InternalUser, "email" | "password"> & {
+export type ExposableUserWithRole = ExposableUser & {
   role: Omit<Role, "permissions"> | null;
 };
-export type ExposableUserWithRoleAndPermissions = ExposableUserWithRole & {
+export type ProjectUserData = ExposableUser & {
+  role: (Omit<Role, "permissions"> & { isOwner: boolean }) | null;
   permissions: Permissions;
 };
 

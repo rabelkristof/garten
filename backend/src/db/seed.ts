@@ -78,7 +78,17 @@ await db.transaction(async (tx) => {
   for (let i = 0; i < PROJECTS; i++) {
     projectsToCreate.push({
       name: `project${i}`,
-      defaultPermissions: 0,
+      defaultPermissions: {
+        assignDeassignLabelsForOthersTasks: false,
+        assignUsersToOthersTasks: false,
+        createEditDeleteColumns: false,
+        createEditDeleteLabels: false,
+        createEditDeleteTasks: false,
+        deassignUsersFromOthersTasks: false,
+        editDeleteOthersTasks: false,
+        inviteUsers: false,
+        removeUsers: false,
+      },
       ownerId: userIds[randomInt(userIds.length)],
     });
   }
@@ -121,10 +131,52 @@ await db.transaction(async (tx) => {
   console.log("Creating roles...");
   const roles = projects
     .keys()
-    .flatMap((projectId) => [
-      { name: "Admin", permissions: 511, projectId },
-      { name: "Developer", permissions: 2, projectId },
-      { name: "Viewer", permissions: 0, projectId },
+    .flatMap((projectId): (typeof rolesTable.$inferInsert)[] => [
+      {
+        name: "Admin",
+        permissions: {
+          assignDeassignLabelsForOthersTasks: true,
+          assignUsersToOthersTasks: true,
+          createEditDeleteColumns: true,
+          createEditDeleteLabels: true,
+          createEditDeleteTasks: true,
+          deassignUsersFromOthersTasks: true,
+          editDeleteOthersTasks: true,
+          inviteUsers: true,
+          removeUsers: true,
+        },
+        projectId,
+      },
+      {
+        name: "Developer",
+        permissions: {
+          assignDeassignLabelsForOthersTasks: true,
+          assignUsersToOthersTasks: true,
+          createEditDeleteColumns: false,
+          createEditDeleteLabels: false,
+          createEditDeleteTasks: true,
+          deassignUsersFromOthersTasks: true,
+          editDeleteOthersTasks: false,
+          inviteUsers: false,
+          removeUsers: false,
+        },
+        projectId,
+      },
+      {
+        name: "Viewer",
+        permissions: {
+          assignDeassignLabelsForOthersTasks: false,
+          assignUsersToOthersTasks: false,
+          createEditDeleteColumns: false,
+          createEditDeleteLabels: false,
+          createEditDeleteTasks: false,
+          deassignUsersFromOthersTasks: false,
+          editDeleteOthersTasks: false,
+          inviteUsers: false,
+          removeUsers: false,
+        },
+        projectId,
+      },
     ])
     .toArray();
 

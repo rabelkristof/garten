@@ -41,3 +41,19 @@ export function numberFromPermissions(permissions: Permissions): number {
     (permissions.removeUsers ? 256 : 0)
   );
 }
+
+export function mergePermissions(p1: Permissions, p2: Permissions): Permissions {
+  return {
+    createEditDeleteColumns: p1.createEditDeleteColumns || p2.createEditDeleteColumns,
+    createEditDeleteTasks: p1.createEditDeleteTasks || p2.createEditDeleteTasks,
+    editDeleteOthersTasks: p1.editDeleteOthersTasks || p2.editDeleteOthersTasks,
+    createEditDeleteLabels: p1.createEditDeleteLabels || p2.createEditDeleteLabels,
+    assignDeassignLabelsForOthersTasks:
+      p1.assignDeassignLabelsForOthersTasks || p2.assignDeassignLabelsForOthersTasks,
+    assignUsersToOthersTasks: p1.assignUsersToOthersTasks || p2.assignUsersToOthersTasks,
+    deassignUsersFromOthersTasks:
+      p1.deassignUsersFromOthersTasks || p2.deassignUsersFromOthersTasks,
+    inviteUsers: p1.inviteUsers || p2.inviteUsers,
+    removeUsers: p1.removeUsers || p2.removeUsers,
+  };
+}
