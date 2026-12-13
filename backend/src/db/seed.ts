@@ -16,12 +16,11 @@ import {
 import { hash } from "crypto";
 import argon2 from "argon2";
 
-// If you increase these too much it will oom so i don't recommend doing that
-const USERS = 1000;
-const PROJECTS = 50;
-const TASKS_PER_COLUMN = 10;
-const MAX_USERS_PER_PROJECT = 10;
-const MAX_COMMENTS_PER_TASK = 5;
+const USERS = 5000;
+const PROJECTS = 500;
+const TASKS_PER_COLUMN = 20;
+const MAX_USERS_PER_PROJECT = 20;
+const MAX_COMMENTS_PER_TASK = 10;
 const MAX_ASSIGNEES_PER_TASK = 2;
 
 function randomInt(max: number): number {
