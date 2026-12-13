@@ -6,6 +6,7 @@ import {
   getProject,
   getProjectLabels,
   getProjectMembers,
+  getProjectRoles,
   getProjects,
 } from "../controllers/project.js";
 import { chain } from "../middleware/chain.js";
@@ -19,5 +20,6 @@ router.get("/projects/:projectId", chain(authenticate, parseProjectId, getProjec
 router.get("/projects/:projectId/users", chain(authenticate, parseProjectId, getProjectMembers));
 router.get("/projects/:projectId/users/me", chain(authenticate, parseProjectId, getOwnProjectData));
 router.get("/projects/:projectId/labels", chain(authenticate, parseProjectId, getProjectLabels));
+router.get("/projects/:projectId/roles", chain(authenticate, parseProjectId, getProjectRoles));
 
 export default router;
