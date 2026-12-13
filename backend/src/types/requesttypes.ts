@@ -1,6 +1,7 @@
 import type { Request } from "express";
 
-export type AuthenticatedRequest = Request & { userId: number };
-export type RequestWithProject = Request & { projectId: number };
+export type Params = "userId" | "projectId" | "taskId";
 
-export type AuthenticatedRequestWithProject = AuthenticatedRequest & RequestWithProject;
+export type RequestWithParams<Include extends Params> = Request & {
+  [K in Include]: number;
+};

@@ -1,0 +1,16 @@
+info:
+  name: Get project roles
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: http://localhost:3000/projects/51/roles
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

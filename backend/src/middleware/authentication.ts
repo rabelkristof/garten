@@ -1,8 +1,8 @@
 import type { Request, Response } from "express";
 import jwt from "jsonwebtoken";
 import { config } from "../app/config.js";
-import { AuthenticatedRequest } from "../types/requesttypes.js";
 import { EarlyReturn } from "../types/earlyreturn.js";
+import { RequestWithParams } from "../types/requesttypes.js";
 
 export function authenticate(req: Request, res: Response): Request & { userId: number } {
   try {
@@ -15,7 +15,7 @@ export function authenticate(req: Request, res: Response): Request & { userId: n
       throw new Error("Invalid jwt payload");
     }
 
-    const authenticatedRequest: AuthenticatedRequest = Object.assign(req, {
+    const authenticatedRequest: RequestWithParams<"userId"> = Object.assign(req, {
       userId: payload.userId,
     });
 

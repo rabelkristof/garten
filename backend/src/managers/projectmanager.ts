@@ -201,41 +201,55 @@ export class ProjectManager {
   }
 
   async getLabels(projectId: number, requesterId: number): Promise<Label[] | undefined> {
-    const labels = await db.query.labels.findMany({
+    const project = await db.query.projects.findFirst({
       where: {
-        project: {
-          id: projectId,
-          members: {
-            id: requesterId,
+        id: projectId,
+        members: {
+          id: requesterId,
+        },
+      },
+      columns: {},
+      with: {
+        labels: {
+          columns: {
+            id: true,
+            name: true,
           },
         },
       },
-      columns: {
-        id: true,
-        name: true,
-      },
     });
 
-    return labels;
+    if (!project) {
+      return undefined;
+    }
+
+    return project.labels;
   }
 
   async getRoles(projectId: number, requesterId: number): Promise<Role[] | undefined> {
-    const roles = await db.query.roles.findMany({
+    const project = await db.query.projects.findFirst({
       where: {
-        project: {
-          id: projectId,
-          members: {
-            id: requesterId,
+        id: projectId,
+        members: {
+          id: requesterId,
+        },
+      },
+      columns: {},
+      with: {
+        roles: {
+          columns: {
+            id: true,
+            name: true,
+            permissions: true,
           },
         },
       },
-      columns: {
-        id: true,
-        name: true,
-        permissions: true,
-      },
     });
 
-    return roles;
+    if (!project) {
+      return undefined;
+    }
+
+    return project.roles;
   }
 }
