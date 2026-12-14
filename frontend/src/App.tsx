@@ -1,7 +1,7 @@
-import Settings from "./components/pages/Settings";
+import Projects from "./components/pages/Projects";
 
 function App() {
-  return <Settings />;
+  return <Projects />;
 }
 
 export default App;
