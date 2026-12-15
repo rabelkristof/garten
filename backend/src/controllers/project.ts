@@ -1,7 +1,7 @@
 import type { Response } from "express";
 import { ProjectManager } from "../managers/projectmanager.js";
 import { NewProject } from "../types/project.js";
-import { RequestWithParams } from "../types/requesttypes.js";
+import { RequestWithParams } from "../types/parameterisedrequest.js";
 
 const projects = new ProjectManager();
 export async function getProjects(req: RequestWithParams<"userId">, res: Response) {
@@ -13,7 +13,10 @@ export async function getProjects(req: RequestWithParams<"userId">, res: Respons
 export async function createProject(req: RequestWithParams<"userId">, res: Response) {
   const newProject = NewProject.parse(req.body);
 
-  const projectId = await projects.createProject({ ...newProject, ownerId: req.userId });
+  const projectId = await projects.createProject({
+    ...newProject,
+    ownerId: req.userId,
+  });
   if (projectId === undefined) {
     res.status(409).json({ reason: "You already have a project with this name" });
     return;

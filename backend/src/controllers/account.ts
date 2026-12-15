@@ -16,7 +16,9 @@ export async function register(req: Request, res: Response) {
     return;
   }
 
-  const token = jwt.sign({ userId: createdUser.id }, config.secret, { expiresIn: "30 days" });
+  const token = jwt.sign({ userId: createdUser.id }, config.secret, {
+    expiresIn: "30 days",
+  });
 
   res.cookie("token", token, {
     httpOnly: true,
@@ -55,7 +57,9 @@ export async function login(req: Request, res: Response) {
     email: user.email,
     profilePicture: user.profilePicture,
   };
-  const token = jwt.sign({ userId: responseUser.id }, config.secret, { expiresIn: "30 days" });
+  const token = jwt.sign({ userId: responseUser.id }, config.secret, {
+    expiresIn: "30 days",
+  });
 
   res.cookie("token", token, {
     httpOnly: true,

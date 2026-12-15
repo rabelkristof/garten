@@ -2,7 +2,7 @@ import type { Request, Response } from "express";
 import jwt from "jsonwebtoken";
 import { config } from "../app/config.js";
 import { EarlyReturn } from "../types/earlyreturn.js";
-import { RequestWithParams } from "../types/requesttypes.js";
+import { RequestWithParams } from "../types/parameterisedrequest.js";
 
 export function authenticate(req: Request, res: Response): Request & { userId: number } {
   try {

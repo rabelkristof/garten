@@ -1,5 +1,5 @@
 import type { Response } from "express";
-import { RequestWithParams } from "../types/requesttypes.js";
+import { RequestWithParams } from "../types/parameterisedrequest.js";
 import { TaskManager } from "../managers/taskmanager.js";
 
 const tasks = new TaskManager();
