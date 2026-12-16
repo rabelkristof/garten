@@ -1,5 +1,7 @@
+import { eq, max } from "drizzle-orm";
 import db from "../db/db.js";
 import { columnsTable, projectsTable, rolesTable } from "../db/schema.js";
+import { IColumn as INewColumn } from "../types/column.js";
 import { Label } from "../types/label.js";
 import { mergePermissions } from "../types/permissions.js";
 import { INewProject, Project } from "../types/project.js";
@@ -35,9 +37,10 @@ export class ProjectManager {
       const projectId = result[0].id;
 
       await tx.insert(columnsTable).values(
-        project.columns.map((c) => {
+        project.columns.map((c, i) => {
           return {
-            ...c,
+            name: c.name,
+            position: i,
             projectId,
           };
         }),
@@ -147,6 +150,8 @@ export class ProjectManager {
   ): Promise<ProjectUserData | undefined> {
     const membership = await db.query.memberships.findFirst({
       where: {
+        // TODO: projectId: projectId
+        //       userId: userId
         project: {
           id: projectId,
           members: {
@@ -251,5 +256,63 @@ export class ProjectManager {
     }
 
     return project.roles;
+  }
+
+  async createColumn(
+    projectId: number,
+    column: INewColumn,
+    requesterId: number,
+  ): Promise<number | undefined> {
+    const roleId = await db.transaction(async (tx) => {
+      const membership = await tx.query.memberships.findFirst({
+        where: {
+          projectId: projectId,
+          userId: requesterId,
+        },
+        columns: {},
+        with: {
+          role: {
+            columns: {
+              permissions: true,
+            },
+          },
+          project: {
+            columns: {
+              defaultPermissions: true,
+              ownerId: true,
+            },
+          },
+        },
+      });
+
+      if (!membership) {
+        return undefined;
+      }
+
+      const mergedPermissions = membership.role
+        ? mergePermissions(membership.role.permissions, membership.project.defaultPermissions)
+        : membership.project.defaultPermissions;
+
+      const [{ maxPosition }] = await tx
+        .select({ maxPosition: max(columnsTable.position) })
+        .from(columnsTable)
+        .where(eq(columnsTable.projectId, projectId));
+
+      if (membership.project.ownerId === requesterId || mergedPermissions.createEditDeleteColumns) {
+        const [{ id }] = await tx
+          .insert(columnsTable)
+          .values({
+            name: column.name,
+            projectId: projectId,
+            position: maxPosition ? maxPosition + 1 : 0,
+          })
+          .returning({ id: columnsTable.id });
+        return id;
+      } else {
+        return undefined;
+      }
+    });
+
+    return roleId;
   }
 }
