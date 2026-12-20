@@ -35,7 +35,7 @@ export default function Register() {
       </div>
       <div className="px-32 py-[120px]">
         <div className="flex justify-end">
-          <Hyperlink href="#" text="Already have an account?" />
+          <Hyperlink text="Already have an account?" linkTo="/login" />
           <div className="ml-8">
             <PrimaryButtonLarge label="Sign Up" onClick={() => {}} />
           </div>

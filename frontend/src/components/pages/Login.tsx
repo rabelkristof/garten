@@ -23,7 +23,7 @@ export default function Login() {
       </div>
       <div className="px-32 py-[120px]">
         <div className="flex justify-end">
-          <Hyperlink href="#" text="Don't have an account?" />
+          <Hyperlink text="Don't have an account?" linkTo="/signup" />
           <div className="ml-8">
             <PrimaryButtonLarge label="Log In" onClick={() => {}} />
           </div>

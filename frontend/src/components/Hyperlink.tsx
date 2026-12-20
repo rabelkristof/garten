@@ -1,10 +1,11 @@
-export default function Hyperlink(props: { text: string; href: string }) {
+import { Link } from "react-router";
+
+export default function Hyperlink(props: { text: string; linkTo: string }) {
   return (
-    <a
-      href={props.href}
-      className="content-center text-2xl text-secondary decoration-primary hover:underline"
-    >
-      {props.text}
-    </a>
+    <Link to={props.linkTo}>
+      <a className="content-center text-2xl text-secondary decoration-primary hover:underline">
+        {props.text}
+      </a>
+    </Link>
   );
 }
