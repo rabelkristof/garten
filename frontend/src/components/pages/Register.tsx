@@ -1,5 +1,6 @@
 import Heading from "../Heading.tsx";
 import TextInput from "../TextInput.tsx";
+import EmailInput from "../EmailInput.tsx";
 import TextLabel from "../TextLabel.tsx";
 import PasswordInput from "../PasswordInput.tsx";
 import PrimaryButtonLarge from "../PrimaryButtonLarge.tsx";
@@ -31,13 +32,60 @@ export default function Register() {
     };
 
     const inputUser = {
-      username: user.username,
-      email: user.email,
+      username: user.username.trim(),
+      email: user.email.trim(),
       password: user.password,
       password2: user.password2,
     };
 
+    validateUsername(inputUser.username);
+    validateEmail(inputUser.email);
+    validatePassword(inputUser.password, inputUser.password2);
+
     registerUser(inputUser);
+  }
+
+  function validateUsername(username: string) {
+    const minLength = 3;
+    const maxLength = 50;
+    const allowedChars = /^[a-zA-Z0-9_]*$/;
+
+    if (
+      username.length < minLength ||
+      username.length > maxLength ||
+      !allowedChars.test(username)
+    ) {
+      console.log("username failed");
+    } else {
+      console.log("username success");
+    }
+  }
+
+  function validateEmail(email: string) {
+    const minLength = 6;
+    const maxLength = 100;
+    const format = /^[\w\-.]+@([\w-]+\.)+[\w-]{2,}$/;
+
+    if (email.length < minLength || email.length > maxLength || !format.test(email)) {
+      console.log("email failed");
+    } else {
+      console.log("email success");
+    }
+  }
+
+  function validatePassword(password: string, password2: string) {
+    const minLength = 8;
+    const maxLength = 500;
+
+    if (password.length < minLength || password.length > maxLength) {
+      console.log("password failed");
+    } else {
+      if (password2 != password) {
+        console.log("password does not match");
+      } else {
+        console.log("password success");
+      }
+    }
   }
 
   return (
@@ -52,7 +100,7 @@ export default function Register() {
           </div>
           <div className="ml-8">
             <TextLabel text="E-mail" />
-            <TextInput placeholder="Enter your email" id="email-input" ref={email} />
+            <EmailInput placeholder="Enter your email" id="email-input" ref={email} />
           </div>
         </div>
         <div className="mt-20 flex">
