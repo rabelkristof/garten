@@ -6,13 +6,19 @@ import PasswordInput from "../PasswordInput.tsx";
 import PrimaryButtonLarge from "../PrimaryButtonLarge.tsx";
 import Line from "../Line.tsx";
 import Hyperlink from "../Hyperlink.tsx";
-import { useRef } from "react";
+import Error from "../Error.tsx";
+import { useRef, useState } from "react";
 
 export default function Register() {
   const username = useRef("");
   const email = useRef("");
   const password = useRef("");
   const password2 = useRef("");
+
+  const [usernameError, setUsernameError] = useState(false);
+  const [emailError, setEmailError] = useState(false);
+  const [passwordError, setPasswordError] = useState(false);
+  const [password2Error, setPassword2Error] = useState(false);
 
   function registerUser(userData: {
     username: string;
@@ -55,7 +61,7 @@ export default function Register() {
       username.length > maxLength ||
       !allowedChars.test(username)
     ) {
-      console.log("username failed");
+      setUsernameError(true);
     } else {
       console.log("username success");
     }
@@ -67,7 +73,7 @@ export default function Register() {
     const format = /^[\w\-.]+@([\w-]+\.)+[\w-]{2,}$/;
 
     if (email.length < minLength || email.length > maxLength || !format.test(email)) {
-      console.log("email failed");
+      setEmailError(true);
     } else {
       console.log("email success");
     }
@@ -78,10 +84,10 @@ export default function Register() {
     const maxLength = 500;
 
     if (password.length < minLength || password.length > maxLength) {
-      console.log("password failed");
+      setPasswordError(true);
     } else {
       if (password2 != password) {
-        console.log("password does not match");
+        setPassword2Error(true);
       } else {
         console.log("password success");
       }
@@ -97,16 +103,19 @@ export default function Register() {
           <div>
             <TextLabel text="Username" />
             <TextInput placeholder="Enter your username" id="username-input" ref={username} />
+            {usernameError && <Error type="username" id="username-error" />}
           </div>
           <div className="ml-8">
             <TextLabel text="E-mail" />
             <EmailInput placeholder="Enter your email" id="email-input" ref={email} />
+            {emailError && <Error type="email" id="email-error" />}
           </div>
         </div>
         <div className="mt-20 flex">
           <div>
             <TextLabel text="Password" />
             <PasswordInput placeholder="Enter your password" id="password-input" ref={password} />
+            {passwordError && <Error type="password" id="password-error" />}
           </div>
           <div className="ml-8">
             <TextLabel text="Verify Password" />
@@ -115,6 +124,7 @@ export default function Register() {
               id="password2-input"
               ref={password2}
             />
+            {password2Error && <Error type="password2" id="password2-error" />}
           </div>
         </div>
       </div>
