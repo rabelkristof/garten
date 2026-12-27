@@ -48,7 +48,9 @@ export default function Register() {
     validateEmail(inputUser.email);
     validatePassword(inputUser.password, inputUser.password2);
 
-    registerUser(inputUser);
+    if (!usernameError && !emailError && !passwordError && !password2Error) {
+      registerUser(inputUser);
+    }
   }
 
   function validateUsername(username: string) {
@@ -63,7 +65,7 @@ export default function Register() {
     ) {
       setUsernameError(true);
     } else {
-      console.log("username success");
+      setUsernameError(false);
     }
   }
 
@@ -75,7 +77,7 @@ export default function Register() {
     if (email.length < minLength || email.length > maxLength || !format.test(email)) {
       setEmailError(true);
     } else {
-      console.log("email success");
+      setEmailError(false);
     }
   }
 
@@ -86,10 +88,11 @@ export default function Register() {
     if (password.length < minLength || password.length > maxLength) {
       setPasswordError(true);
     } else {
+      setPasswordError(false);
       if (password2 != password) {
         setPassword2Error(true);
       } else {
-        console.log("password success");
+        setPassword2Error(false);
       }
     }
   }

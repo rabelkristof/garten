@@ -564,10 +564,6 @@ video {
   src: url("../fonts/Lato/Lato-Regular.ttf") format("truetype");
 }
 
-.visible {
-  visibility: visible;
-}
-
 .absolute {
   position: absolute;
 }
@@ -700,6 +696,14 @@ video {
 
 .w-full {
   width: 100%;
+}
+
+.w-8 {
+  width: 2rem;
+}
+
+.w-32 {
+  width: 8rem;
 }
 
 .translate-y-64 {
@@ -1049,6 +1053,11 @@ video {
   color: rgb(255 255 255 / var(--tw-text-opacity, 1));
 }
 
+.text-failure {
+  --tw-text-opacity: 1;
+  color: rgb(225 66 66 / var(--tw-text-opacity, 1));
+}
+
 .text-heading {
   --tw-text-opacity: 1;
   color: rgb(0 0 0 / var(--tw-text-opacity, 1));
@@ -1067,11 +1076,6 @@ video {
 .text-secondary {
   --tw-text-opacity: 1;
   color: rgb(158 126 181 / var(--tw-text-opacity, 1));
-}
-
-.text-failure {
-  --tw-text-opacity: 1;
-  color: rgb(225 66 66 / var(--tw-text-opacity, 1));
 }
 
 .decoration-primary {

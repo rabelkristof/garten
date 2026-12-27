@@ -19,7 +19,7 @@ export default function Error(props: { type: string; id: string }) {
 
   return (
     <>
-      <p className="text-failure" id={props.id}>
+      <p className="absolute w-96 text-failure" id={props.id}>
         {errorText}
       </p>
     </>
