@@ -27,7 +27,7 @@ export const NewUser = z.strictObject({
     .max(50)
     .refine((s) => !s.includes("@"), { error: "Username can't contain @" }),
   email: z.email(),
-  password: z.string(),
+  password: z.string().min(8).max(500),
 });
 
 export type INewUser = z.infer<typeof NewUser>;

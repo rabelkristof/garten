@@ -8,6 +8,12 @@ import { INewProject, Project } from "../types/project.js";
 import { Role } from "../types/role.js";
 import { ExposableUserWithRole, ProjectUserData } from "../types/user.js";
 
+export type ProjectCreationError = {
+  duplicateRoles: boolean;
+  duplicateColumns: boolean;
+  projectExists: boolean;
+};
+
 export class ProjectManager {
   async getUserProjects(userId: number): Promise<Pick<Project, "id" | "name">[]> {
     const projects = await db.query.projects.findMany({
@@ -18,7 +24,22 @@ export class ProjectManager {
     return projects;
   }
 
-  async createProject(project: INewProject): Promise<number | undefined> {
+  async createProject(project: INewProject): Promise<number | ProjectCreationError> {
+    const columnNames = project.columns.map((c) => c.name.toLowerCase());
+    const roleNames = project.roles.map((r) => r.name.toLowerCase());
+
+    const duplicateColumns = new Set(columnNames).size !== columnNames.length;
+    const duplicateRoles =
+      roleNames.includes("owner") || new Set(roleNames).size !== roleNames.length;
+
+    if (duplicateColumns || duplicateRoles) {
+      return {
+        duplicateColumns,
+        duplicateRoles,
+        projectExists: false,
+      };
+    }
+
     const id = await db.transaction(async (tx) => {
       const result = await tx
         .insert(projectsTable)
@@ -36,30 +57,34 @@ export class ProjectManager {
 
       const projectId = result[0].id;
 
-      await tx.insert(columnsTable).values(
-        project.columns.map((c, i) => {
-          return {
-            name: c.name,
-            position: i,
-            projectId,
-          };
-        }),
-      );
+      if (project.columns.length > 0) {
+        await tx.insert(columnsTable).values(
+          project.columns.map((c) => {
+            return {
+              name: c.name,
+              position: c.position,
+              projectId,
+            };
+          }),
+        );
+      }
 
-      await tx.insert(rolesTable).values(
-        project.roles.map((r) => {
-          return {
-            name: r.name,
-            permissions: r.permissions,
-            projectId,
-          };
-        }),
-      );
+      if (project.roles.length > 0) {
+        await tx.insert(rolesTable).values(
+          project.roles.map((r) => {
+            return {
+              name: r.name,
+              permissions: r.permissions,
+              projectId,
+            };
+          }),
+        );
+      }
 
       return projectId;
     });
 
-    return id;
+    return id ?? { duplicateColumns: false, duplicateRoles: false, projectExists: true };
   }
 
   async getProject(projectId: number, requesterId: number): Promise<Project | undefined> {
@@ -72,10 +97,10 @@ export class ProjectManager {
       },
       with: {
         columns: {
-          columns: { id: true, name: true },
+          columns: { id: true, name: true, position: true },
           with: {
             tasks: {
-              columns: { id: true, title: true },
+              columns: { id: true, title: true, position: true },
               with: {
                 creator: { columns: { id: true, username: true, profilePicture: true } },
                 assignees: { columns: { id: true, username: true, profilePicture: true } },
@@ -150,14 +175,8 @@ export class ProjectManager {
   ): Promise<ProjectUserData | undefined> {
     const membership = await db.query.memberships.findFirst({
       where: {
-        // TODO: projectId: projectId
-        //       userId: userId
-        project: {
-          id: projectId,
-          members: {
-            id: userId,
-          },
-        },
+        projectId: projectId,
+        userId: userId,
       },
       columns: {},
       with: {
@@ -263,7 +282,7 @@ export class ProjectManager {
     column: INewColumn,
     requesterId: number,
   ): Promise<number | undefined> {
-    const roleId = await db.transaction(async (tx) => {
+    const columnId = await db.transaction(async (tx) => {
       const membership = await tx.query.memberships.findFirst({
         where: {
           projectId: projectId,
@@ -293,26 +312,34 @@ export class ProjectManager {
         ? mergePermissions(membership.role.permissions, membership.project.defaultPermissions)
         : membership.project.defaultPermissions;
 
+      // Lock the project while we are doing this, so no one else can insert a column
+      await tx
+        .select()
+        .from(projectsTable)
+        .where(eq(projectsTable.id, projectId))
+        .for("no key update");
       const [{ maxPosition }] = await tx
         .select({ maxPosition: max(columnsTable.position) })
         .from(columnsTable)
         .where(eq(columnsTable.projectId, projectId));
 
       if (membership.project.ownerId === requesterId || mergedPermissions.createEditDeleteColumns) {
-        const [{ id }] = await tx
+        const [result] = await tx
           .insert(columnsTable)
           .values({
             name: column.name,
             projectId: projectId,
-            position: maxPosition ? maxPosition + 1 : 0,
+            position: maxPosition !== null ? maxPosition + 1 : 0,
           })
+          .onConflictDoNothing({ target: [columnsTable.projectId, columnsTable.name] })
           .returning({ id: columnsTable.id });
-        return id;
+        // TODO: error for already exists
+        return result?.id;
       } else {
         return undefined;
       }
     });
 
-    return roleId;
+    return columnId;
   }
 }

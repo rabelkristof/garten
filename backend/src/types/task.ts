@@ -7,4 +7,5 @@ export type Task = {
   creator: ExposableUser | null;
   assignees: ExposableUser[];
   labels: Label[];
+  position: number;
 };

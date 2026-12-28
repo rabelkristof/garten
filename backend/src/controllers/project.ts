@@ -13,16 +13,29 @@ export async function getProjects(req: RequestWithParams<"userId">, res: Respons
 export async function createProject(req: RequestWithParams<"userId">, res: Response) {
   const newProject = NewProject.parse(req.body);
 
-  const projectId = await projects.createProject({
+  const result = await projects.createProject({
     ...newProject,
     ownerId: req.userId,
   });
-  if (projectId === undefined) {
+  if (typeof result === "number") {
+    res.status(201).json({ id: result });
+    return;
+  }
+
+  if (result.projectExists) {
     res.status(409).json({ reason: "You already have a project with this name" });
     return;
   }
 
-  res.status(201).json({ id: projectId });
+  if (result.duplicateColumns || result.duplicateRoles) {
+    res
+      .status(409)
+      .json({
+        reason: "You have duplicated column names and/or role names",
+        duplicatedColumns: result.duplicateColumns,
+        duplicatedRoles: result.duplicateRoles,
+      });
+  }
 }
 
 export async function getProject(req: RequestWithParams<"userId" | "projectId">, res: Response) {
