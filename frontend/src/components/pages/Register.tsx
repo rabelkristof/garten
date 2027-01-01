@@ -26,7 +26,17 @@ export default function Register() {
     password: string;
     password2: string;
   }) {
-    console.log(userData.username, userData.email, userData.password, userData.password2);
+    const response = fetch("http://localhost:3000/register", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email: userData.email,
+        username: userData.username,
+        password: userData.password,
+      }),
+    });
   }
 
   function onRegister() {
